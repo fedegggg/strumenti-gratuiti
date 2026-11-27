@@ -1,0 +1,9 @@
+{
+  "name": "progetti-24",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test \"*/tests/*.test.js\"",
+    "test:e2e": "npx playwright test -c 01-excel-pulito/tests/e2e/playwright.config.cjs"
+  }
+}

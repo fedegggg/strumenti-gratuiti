@@ -1,0 +1,101 @@
+/* Token e base comuni agli strumenti di fgarau.dev: stessi colori, font e misure del sito. */
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("fonts/bricolage-grotesque.woff2") format("woff2");
+  font-weight: 200 800;
+  font-stretch: 75% 100%;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Outfit";
+  src: url("fonts/outfit.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Ubuntu Mono";
+  src: url("fonts/ubuntu-mono-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Ubuntu Mono";
+  src: url("fonts/ubuntu-mono-700.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  --ink: #333333;
+  --ink-2: #2b2b2b;
+  --night: #2F4A63;
+  --teal: #466F72;
+  --teal-hover: #3d6265;
+  --teal-soft: rgba(70, 111, 114, .18);
+  --paper: #FFFFFF;
+  --mist: #DADADA;
+  --warn: #E8C27A;
+  --line: rgba(218, 218, 218, .16);
+  --line-strong: rgba(218, 218, 218, .32);
+  --font-display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Outfit", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Ubuntu Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --r: 4px;
+  --s1: 8px; --s2: 16px; --s3: 24px; --s4: 32px; --s6: 48px; --s8: 64px; --s12: 96px;
+  --wrap: 1180px;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scrollbar-color: var(--teal) var(--ink); accent-color: var(--teal); caret-color: var(--paper); }
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-underline-offset: .2em; }
+:focus-visible { outline: 2px solid var(--paper); outline-offset: 3px; border-radius: var(--r); }
+::selection { background: var(--teal); color: var(--paper); }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; }
+p { margin: 0; max-width: 64ch; }
+[hidden] { display: none !important; }
+
+.wrap {
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding-left: max(clamp(16px, 4vw, 48px), env(safe-area-inset-left, 0px));
+  padding-right: max(clamp(16px, 4vw, 48px), env(safe-area-inset-right, 0px));
+}
+.muted { color: var(--mist); }
+.skip { position: absolute; left: -999px; top: 8px; background: var(--paper); color: var(--ink); padding: var(--s1) var(--s2); border-radius: var(--r); z-index: 30; }
+.skip:focus { left: 16px; }
+
+/* Barra in alto: piena, come il sito */
+.topbar { position: sticky; top: 0; z-index: 20; background: var(--ink); border-bottom: 1px solid var(--line); }
+.topbar .wrap { display: flex; align-items: center; justify-content: space-between; gap: var(--s2); height: 64px; }
+.brand { text-decoration: none; font-weight: 700; font-size: 1.05rem; }
+.topbar nav a { text-decoration: none; font-size: 15px; color: var(--mist); }
+.topbar nav a:hover { color: var(--paper); }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--s1); min-height: 44px; padding: 10px 20px; border-radius: var(--r); font: inherit; font-weight: 600; font-size: 16px; text-decoration: none; border: 1px solid transparent; cursor: pointer; transition: background-color .15s ease, border-color .15s ease; }
+.btn-main { background: var(--teal); color: var(--paper); }
+.btn-main:hover { background: var(--teal-hover); }
+.btn-ghost { border-color: var(--line-strong); color: var(--paper); background: transparent; }
+.btn-ghost:hover { border-color: var(--mist); }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+
+.foot { margin-top: var(--s12); padding-block: var(--s6); color: var(--mist); font-size: 14px; border-top: 1px solid var(--line); }
+.foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s2); }
+.foot a { color: var(--mist); }
+
+/* Importi: cifre monospaziate, allineate a destra */
+.num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; text-align: right; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important; }
+}
