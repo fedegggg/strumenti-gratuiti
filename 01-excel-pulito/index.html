@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Pulisci un elenco Excel in 10 secondi: date, maiuscole, doppioni | Federico Garau</title>
+<meta name="description" content="Trascina un elenco Excel o CSV: metto a posto date, numeri, spazi e maiuscole, tolgo i doppioni e ti segno codici fiscali, partite IVA, IBAN ed email sbagliati. Gratis, senza registrazione, il file resta sul tuo computer.">
+<meta property="og:title" content="Il tuo Excel in 10 secondi">
+<meta property="og:description" content="Date, numeri, maiuscole e doppioni sistemati, codici fiscali e IBAN sbagliati segnati in rosso. Il file resta sul tuo computer.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:image" content="https://fgarau.dev/strumenti/excel/anteprima.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#333333">
+<link rel="canonical" href="https://fgarau.dev/strumenti/excel/">
+<link rel="icon" href="icona.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Il tuo Excel in 10 secondi",
+  "url": "https://fgarau.dev/strumenti/excel/",
+  "description": "Pulisce un elenco Excel o CSV: date, numeri, spazi, maiuscole e doppioni, con il controllo di codici fiscali, partite IVA, IBAN ed email. Il file resta sul computer.",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Qualsiasi browser moderno",
+  "inLanguage": "it",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+  "author": { "@type": "Person", "name": "Federico Garau", "url": "https://fgarau.dev/" }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#contenuto">Vai al contenuto</a>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="https://fgarau.dev/">Federico Garau</a>
+    <nav aria-label="Sito"><a href="https://fgarau.dev/#lavori">Altri strumenti</a></nav>
+  </div>
+</header>
+
+<main id="contenuto" class="wrap">
+  <div class="intro">
+    <h1>Il tuo Excel in 10 secondi</h1>
+    <p class="lead">Trascina un elenco di clienti, soci o fornitori. Metto a posto date, numeri, spazi e maiuscole, tolgo i doppioni e ti segno in rosso codici fiscali, IBAN ed email che non tornano. Il file resta sul tuo computer.</p>
+  </div>
+
+  <section id="carica" class="carica" aria-label="Carica l'elenco">
+    <div class="zona">
+      <p class="zona-titolo"><span class="col-mouse">Trascina qui il file Excel</span><span class="col-tocco">Scegli il file dal telefono</span></p>
+      <p class="muted">.xlsx, .xls, .ods o .csv</p>
+      <label class="btn btn-main scegli" for="scegli">Scegli il file</label>
+      <input type="file" id="scegli" accept=".xlsx,.xlsm,.xls,.ods,.csv,.txt,.tsv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,application/vnd.oasis.opendocument.spreadsheet,text/csv,text/plain">
+    </div>
+
+    <p id="errore" class="errore" role="alert"></p>
+    <p id="lettura" class="lettura" aria-live="polite" hidden>Sto leggendo il file…</p>
+
+    <div class="altre-vie">
+      <details class="incolla">
+        <summary>Oppure incolla le celle copiate da Excel</summary>
+        <label for="incollato" class="etichetta">Seleziona le celle in Excel, copia e incolla qui, titoli compresi.</label>
+        <textarea id="incollato" rows="6" spellcheck="false" autocomplete="off" placeholder="Nome&#9;Email&#9;Telefono"></textarea>
+        <button type="button" class="btn btn-ghost" data-azione="incolla">Pulisci le celle incollate</button>
+      </details>
+      <button type="button" class="link prova" data-azione="esempio">Prova con un elenco di esempio, con dati finti</button>
+    </div>
+
+    <div class="aiuto">
+      <details>
+        <summary>Cosa sistema, esattamente?</summary>
+        <ul>
+          <li><strong>Spazi</strong> doppi, all'inizio e alla fine, e quelli invisibili che arrivano dai copia e incolla.</li>
+          <li><strong>Maiuscole</strong> nei nomi e negli indirizzi scritti TUTTO MAIUSCOLO o tutto minuscolo: «ROSSI MARIO» diventa «Rossi Mario», «VIA DELLA REPUBBLICA» diventa «Via della Repubblica». Le sigle come SRL restano maiuscole.</li>
+          <li><strong>Date</strong> scritte in modi diversi (5/3/24, 2024-03-05, 5 marzo 2024): diventano tutte gg/mm/aaaa, e in Excel sono date vere, che si possono ordinare.</li>
+          <li><strong>Numeri e importi</strong> scritti come testo («1.234,50 €»): diventano numeri che Excel sa sommare.</li>
+          <li><strong>Telefoni, email, CAP</strong> scritti tutti nello stesso modo. Ai CAP rimetto lo zero che Excel toglie: 9100 torna 09100.</li>
+          <li><strong>Righe doppie e righe vuote</strong>: le tolgo e nel file ti dico quali.</li>
+        </ul>
+        <p>Segno in rosso quello che non posso sistemare da solo: un codice fiscale o un IBAN con il controllo che non torna, una partita IVA sbagliata, una data che non esiste, un'email senza dominio o con un refuso come «gmail.con». In giallo segno lo stesso codice fiscale o la stessa email su righe diverse.</p>
+      </details>
+      <details>
+        <summary>Come faccio a sapere che il file non esce dal computer?</summary>
+        <p>La pagina legge il file dentro il tuo browser, con il tuo computer. Una regola che il browser fa rispettare (si chiama Content Security Policy) le vieta di aprire qualsiasi collegamento verso internet: anche volendo, non potrebbe spedire i dati da nessuna parte.</p>
+        <p>Puoi provarlo: apri la pagina, stacca il Wi-Fi e carica il file. Funziona lo stesso. Quando chiudi la scheda non resta niente, perché non viene salvato nulla.</p>
+      </details>
+      <details>
+        <summary>E il mio file originale?</summary>
+        <p>Non lo tocco: scarichi un file nuovo, con «pulito» nel nome. Dentro trovi l'elenco sistemato e un secondo foglio con ogni cambiamento, riga per riga, con com'era prima.</p>
+        <p class="muted">Nel file pulito ci sono i valori: formule, colori e celle unite dell'originale non vengono copiati.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="risultato" class="risultato" aria-labelledby="risultato-titolo" hidden>
+    <div class="testa">
+      <h2 id="risultato-titolo" class="file-nome"></h2>
+      <div id="scelta-foglio" class="scelta-foglio" hidden>
+        <label for="foglio">Foglio</label>
+        <select id="foglio"></select>
+      </div>
+      <p id="stato" class="stato" aria-live="polite"></p>
+    </div>
+
+    <div class="azioni">
+      <button type="button" class="btn btn-main" data-azione="xlsx">Scarica l'Excel pulito</button>
+      <button type="button" class="btn btn-ghost" data-azione="csv">Scarica in CSV</button>
+      <button type="button" class="btn btn-ghost ricomincia" data-azione="ricomincia">Ricomincia</button>
+    </div>
+
+    <fieldset class="opzioni">
+      <legend class="vh">Opzioni</legend>
+      <label><input type="checkbox" id="opz-titoli"> La prima riga ha i titoli</label>
+      <label><input type="checkbox" id="opz-doppioni" checked> Togli le righe doppie</label>
+      <label><input type="checkbox" id="opz-controlli" checked> Aggiungi la colonna «Da controllare»</label>
+    </fieldset>
+
+    <section class="blocco" aria-labelledby="colonne-titolo">
+      <h2 id="colonne-titolo">Colonna per colonna</h2>
+      <p class="muted">Se ho preso una colonna per un'altra cosa, scegli quella giusta: il risultato si aggiorna subito.</p>
+      <ul id="colonne" class="colonne"></ul>
+    </section>
+
+    <section class="blocco" aria-labelledby="anteprima-titolo">
+      <div class="anteprima-testa">
+        <h2 id="anteprima-titolo">Anteprima</h2>
+        <label class="solo"><input type="checkbox" id="solo-problemi"> Solo le righe da controllare</label>
+      </div>
+      <ul class="legenda" aria-label="Legenda dei colori">
+        <li><span class="campione sistemata" aria-hidden="true"></span>sistemata</li>
+        <li><span class="campione problema" aria-hidden="true"></span>da controllare</li>
+        <li><span class="campione avviso" aria-hidden="true"></span>ripetuta in un'altra riga</li>
+      </ul>
+      <p class="muted suggerimento">Tocca o clicca una cella colorata: vedi com'era prima e perché è segnata.</p>
+      <div class="tab-scorri" tabindex="0" role="region" aria-labelledby="anteprima-titolo">
+        <table id="tabella" class="tab">
+          <thead></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p id="nessuna" class="muted" hidden>Nessuna riga da controllare.</p>
+      <p id="limite" class="muted limite" hidden></p>
+      <div id="dettaglio" class="dettaglio" aria-live="polite" hidden>
+        <p class="dettaglio-dove"></p>
+        <p class="dettaglio-cosa"></p>
+        <button type="button" class="dettaglio-chiudi" data-azione="chiudi-dettaglio" aria-label="Chiudi">
+          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </section>
+  </section>
+</main>
+
+<div id="rilascia" class="rilascia" hidden aria-hidden="true"><p>Rilascia per pulire il file</p></div>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Fatto da Federico Garau<br>P. IVA 04245670924</span>
+    <a href="https://fgarau.dev/">fgarau.dev</a>
+  </div>
+</footer>
+
+<template id="tpl-colonna">
+  <li class="colonna">
+    <label class="colonna-nome"></label>
+    <select class="colonna-tipo"></select>
+    <p class="colonna-sintesi muted"></p>
+  </li>
+</template>
+</body>
+</html>
