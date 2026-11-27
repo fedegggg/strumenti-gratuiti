@@ -189,3 +189,39 @@ export function maiuscole(s, tipo = 'persona') {
     }).join('');
   }).join('');
 }
+
+// Telefono -------------------------------------------------------------------
+
+const PREFISSI_2 = new Set(['20', '27', '30', '31', '32', '33', '34', '36', '39', '40', '41', '43', '44', '45', '46', '47', '48', '49', '51', '52', '53', '54', '55', '56', '57', '58', '60', '61', '62', '63', '64', '65', '66', '81', '82', '84', '86', '90', '91', '92', '93', '94', '95', '98']);
+
+function cellulare(n) {
+  return n.length === 10 ? `${n.slice(0, 3)} ${n.slice(3, 6)} ${n.slice(6)}` : `${n.slice(0, 3)} ${n.slice(3)}`;
+}
+
+/** Un numero di telefono in una forma sola: «333 123 4567», «+39 333 123 4567», «070 123456». */
+export function telefono(v) {
+  const s = spazi(String(v));
+  if (!s) return { testo: '' };
+  if (/[^\d+\s./()-]/.test(s) || !/\d/.test(s)) return { testo: s, problema: 'non è un numero di telefono' };
+  let cifre = s.replace(/\D/g, '');
+  let internazionale = '';
+  if (/^\+/.test(s) || /^00/.test(cifre)) {
+    cifre = cifre.replace(/^00/, '');
+    const cc = /^[17]/.test(cifre) ? cifre.slice(0, 1) : PREFISSI_2.has(cifre.slice(0, 2)) ? cifre.slice(0, 2) : cifre.slice(0, 3);
+    if (cc !== '39') {
+      const resto = cifre.slice(cc.length);
+      return resto.length >= 4 && resto.length <= 14 ? { testo: `+${cc} ${resto}` } : { testo: s, problema: `ha ${cifre.length} cifre: troppo poche o troppe per un numero estero` };
+    }
+    internazionale = '+39 ';
+    cifre = cifre.slice(2);
+  } else if (/^393\d{9}$/.test(cifre)) {
+    internazionale = '+39 ';
+    cifre = cifre.slice(2);
+  }
+  if (cifre.length < 6 || cifre.length > 11) return { testo: s, problema: `ha ${cifre.length} cifre: un numero italiano ne ha da 6 a 11` };
+  if (cifre[0] === '3') return cifre.length >= 9 && cifre.length <= 10 ? { testo: internazionale + cellulare(cifre) } : { testo: s, problema: `ha ${cifre.length} cifre: un cellulare ne ha 9 o 10` };
+  if (cifre[0] !== '0') return { testo: s, problema: 'sembra un fisso senza lo 0 iniziale: Excel lo toglie quando lo legge come un numero' };
+  const gruppi = s.replace(/^\+?\s*(0039|39)?/, '').split(/[\s./()-]+/).filter(Boolean);
+  const prefisso = gruppi.length > 1 && /^0\d{1,3}$/.test(gruppi[0]) ? gruppi[0] : /^0[26]/.test(cifre) ? cifre.slice(0, 2) : '';
+  return { testo: internazionale + (prefisso ? `${prefisso} ${cifre.slice(prefisso.length)}` : cifre) };
+}

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { spazi, leggiData, stileDate, leggiNumero, stileNumeri, maiuscole } from '../lib/valori.js';
+import { spazi, leggiData, stileDate, leggiNumero, stileNumeri, maiuscole, telefono } from '../lib/valori.js';
 
 test('spazi: doppi, iniziali, finali, non separabili e invisibili', () => {
   assert.equal(spazi('  Mario   Rossi '), 'Mario Rossi');
@@ -121,4 +121,21 @@ test('maiuscole: indirizzi, città e ditte', () => {
 test('maiuscole: un testo già scritto a modo non si tocca', () => {
   assert.equal(maiuscole('Via dei Mille 4', 'indirizzo'), 'Via dei Mille 4');
   assert.equal(maiuscole('Mario de Luca', 'persona'), 'Mario de Luca');
+});
+
+test('telefono: cellulari e fissi italiani', () => {
+  assert.deepEqual(telefono('333.123.4567'), { testo: '333 123 4567' });
+  assert.deepEqual(telefono('+39 3331234567'), { testo: '+39 333 123 4567' });
+  assert.deepEqual(telefono('0039 333 1234567'), { testo: '+39 333 123 4567' });
+  assert.deepEqual(telefono('393331234567'), { testo: '+39 333 123 4567' });
+  assert.deepEqual(telefono('070/123456'), { testo: '070 123456' });
+  assert.deepEqual(telefono('(02) 1234 5678'), { testo: '02 12345678' });
+  assert.deepEqual(telefono(3331234567), { testo: '333 123 4567' });
+  assert.deepEqual(telefono('+44 20 7946 0958'), { testo: '+44 2079460958' });
+});
+
+test('telefono: numeri che non tornano', () => {
+  assert.match(telefono('12345').problema, /cifre/);
+  assert.match(telefono('70123456').problema, /0 iniziale/);
+  assert.match(telefono('chiamare dopo le 18').problema, /non è un numero/);
 });
