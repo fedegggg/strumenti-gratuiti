@@ -85,3 +85,65 @@ export function stileDate(valori) {
 
 export const dataIt = d => `${String(d.g).padStart(2, '0')}/${String(d.m).padStart(2, '0')}/${d.a}`;
 export const seriale = d => (Date.UTC(d.a, d.m - 1, d.g) - Date.UTC(1899, 11, 30)) / 86400000;
+
+// Numeri ---------------------------------------------------------------------
+
+const VALUTA = /^(?:€|eur|euro)\s*|\s*(?:€|eur|euro)$/gi;
+
+function separatori(corpo, stile) {
+  const punti = (corpo.match(/\./g) || []).length;
+  const virgole = (corpo.match(/,/g) || []).length;
+  if (punti && virgole) {
+    const decimale = corpo.lastIndexOf(',') > corpo.lastIndexOf('.') ? ',' : '.';
+    const migliaia = decimale === ',' ? '\\.' : ',';
+    if (!new RegExp(`^\\d{1,3}(${migliaia}\\d{3})*\\${decimale}\\d+$`).test(corpo)) return null;
+    return corpo.replace(new RegExp(migliaia, 'g'), '').replace(decimale, '.');
+  }
+  const sep = punti ? '.' : virgole ? ',' : '';
+  if (!sep) return corpo;
+  const quanti = punti || virgole;
+  const gruppi = new RegExp(`^\\d{1,3}(\\${sep}\\d{3})+$`);
+  const sepMigliaia = sep === '.' ? stile === 'it' : stile === 'en';
+  if (quanti > 1) return gruppi.test(corpo) ? corpo.split(sep).join('') : null;
+  if (sepMigliaia && gruppi.test(corpo)) return corpo.replace(sep, '');
+  return corpo.replace(sep, '.');
+}
+
+/**
+ * Legge un numero scritto a mano: separatori italiani o inglesi, euro, negativi tra parentesi o col meno in fondo.
+ * Con `percento` accetta anche «22%» e restituisce { valore: 0.22, percento: true }.
+ */
+export function leggiNumero(v, stile = 'it', percento = false) {
+  if (typeof v === 'number') return Number.isFinite(v) ? v : null;
+  if (typeof v !== 'string') return null;
+  let s = spazi(v).replace(VALUTA, '').trim();
+  let pct = false;
+  if (percento && /%$/.test(s)) { pct = true; s = s.slice(0, -1).trim(); }
+  let negativo = false;
+  if (/^\(.*\)$/.test(s)) { negativo = true; s = s.slice(1, -1).trim(); }
+  if (/^[-−]/.test(s)) { negativo = true; s = s.slice(1).trim(); } else if (/^\+/.test(s)) s = s.slice(1).trim();
+  if (/[-−]$/.test(s)) { negativo = true; s = s.slice(0, -1).trim(); }
+  s = s.replace(/(\d)[ '’](?=\d{3}(?:\D|$))/g, '$1');
+  if (!/^\d[\d.,]*$/.test(s) || /[.,]$/.test(s)) return null;
+  const pulito = separatori(s, stile);
+  if (pulito == null) return null;
+  const n = Number(pulito) * (negativo ? -1 : 1);
+  if (!Number.isFinite(n)) return null;
+  return pct ? { valore: Number((n / 100).toPrecision(15)), percento: true } : n;
+}
+
+/** Decide se una colonna usa la virgola per i decimali ('it') o il punto ('en'). Nel dubbio, all'italiana. */
+export function stileNumeri(valori) {
+  let it = 0, en = 0;
+  for (const v of valori) {
+    if (typeof v !== 'string') continue;
+    const s = v.replace(/[^\d.,]/g, '');
+    const punti = (s.match(/\./g) || []).length, virgole = (s.match(/,/g) || []).length;
+    if (punti && virgole) (s.lastIndexOf(',') > s.lastIndexOf('.') ? it++ : en++);
+    else if (punti > 1) it++;
+    else if (virgole > 1) en++;
+    else if (virgole === 1 && !/,\d{3}$/.test(s)) it++;
+    else if (punti === 1 && !/\.\d{3}$/.test(s)) en++;
+  }
+  return en > it ? 'en' : 'it';
+}

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { spazi, leggiData, stileDate } from '../lib/valori.js';
+import { spazi, leggiData, stileDate, leggiNumero, stileNumeri } from '../lib/valori.js';
 
 test('spazi: doppi, iniziali, finali, non separabili e invisibili', () => {
   assert.equal(spazi('  Mario   Rossi '), 'Mario Rossi');
@@ -55,4 +55,46 @@ test('ordine delle date di una colonna', () => {
   assert.equal(stileDate(['05/23/2024', '03/05/2024']), 'mg');
   assert.equal(stileDate(['23/05/2024', '05/23/2024']), 'gm');
   assert.equal(stileDate([]), 'gm');
+});
+
+test("numeri all'italiana", () => {
+  assert.equal(leggiNumero('1.234,56', 'it'), 1234.56);
+  assert.equal(leggiNumero('1234,5', 'it'), 1234.5);
+  assert.equal(leggiNumero('€ 1.234', 'it'), 1234);
+  assert.equal(leggiNumero('1.234.567', 'it'), 1234567);
+  assert.equal(leggiNumero('12,50 €', 'it'), 12.5);
+  assert.equal(leggiNumero('EUR 80', 'it'), 80);
+  assert.equal(leggiNumero('- 15,00', 'it'), -15);
+  assert.equal(leggiNumero('(15,00)', 'it'), -15);
+  assert.equal(leggiNumero('15,00-', 'it'), -15);
+  assert.equal(leggiNumero('1 234,56', 'it'), 1234.56);
+  assert.equal(leggiNumero("1'234,56", 'it'), 1234.56);
+  assert.equal(leggiNumero('0,5', 'it'), 0.5);
+  assert.equal(leggiNumero(42, 'it'), 42);
+});
+
+test("numeri all'inglese, quando la colonna li scrive così", () => {
+  assert.equal(leggiNumero('1,234.56', 'en'), 1234.56);
+  assert.equal(leggiNumero('12.5', 'en'), 12.5);
+  assert.equal(leggiNumero('1,234', 'en'), 1234);
+  assert.equal(leggiNumero('1.234,56', 'en'), 1234.56);
+});
+
+test('numeri: percentuali', () => {
+  assert.deepEqual(leggiNumero('22%', 'it', true), { valore: 0.22, percento: true });
+  assert.deepEqual(leggiNumero('7,5 %', 'it', true), { valore: 0.075, percento: true });
+});
+
+test('numeri: cosa non lo è', () => {
+  assert.equal(leggiNumero('dodici', 'it'), null);
+  assert.equal(leggiNumero('12 pezzi', 'it'), null);
+  assert.equal(leggiNumero('1,2,3', 'it'), null);
+  assert.equal(leggiNumero('', 'it'), null);
+});
+
+test('stile dei numeri di una colonna', () => {
+  assert.equal(stileNumeri(['1.234,56', '12,5', '1.000']), 'it');
+  assert.equal(stileNumeri(['1,234.56', '12.5', '1,000']), 'en');
+  assert.equal(stileNumeri(['1.000', '2.000']), 'it');
+  assert.equal(stileNumeri(['12.5', '3.75', '1.234']), 'en');
 });
