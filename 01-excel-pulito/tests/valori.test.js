@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { spazi, leggiData, stileDate, leggiNumero, stileNumeri, maiuscole, telefono, email } from '../lib/valori.js';
+import { spazi, leggiData, stileDate, leggiNumero, stileNumeri, maiuscole, telefono, email, fiscale, iban, cap } from '../lib/valori.js';
 
 test('spazi: doppi, iniziali, finali, non separabili e invisibili', () => {
   assert.equal(spazi('  Mario   Rossi '), 'Mario Rossi');
@@ -150,4 +150,28 @@ test('email: minuscole, spazi, mailto e refusi comuni', () => {
   assert.match(email('mario.rossi.gmail.com').problema, /chiocciola/);
   assert.match(email('mario@rossi').problema, /dominio/);
   assert.match(email('a@@b.it').problema, /chiocciola/);
+});
+
+test('codice fiscale e partita IVA', () => {
+  assert.deepEqual(fiscale('rssmra80a01h501u'), { testo: 'RSSMRA80A01H501U' });
+  assert.deepEqual(fiscale('RSS MRA 80A01 H501U'), { testo: 'RSSMRA80A01H501U' });
+  assert.match(fiscale('RSSMRA80A01H501X').problema, /carattere di controllo/);
+  assert.match(fiscale('RSSMRA80A01H501').problema, /16/);
+  assert.deepEqual(fiscale('IT 12345678903'), { testo: '12345678903' });
+  assert.deepEqual(fiscale('01234567897'), { testo: '01234567897' });
+  assert.deepEqual(fiscale(1234567897), { testo: '01234567897', nota: 'rimesso lo zero iniziale che Excel aveva tolto' });
+  assert.match(fiscale('12345678901').problema, /partita IVA/);
+});
+
+test('IBAN', () => {
+  assert.deepEqual(iban('it60 x054 2811 1010 0000 0123 456'), { testo: 'IT60X0542811101000000123456' });
+  assert.match(iban('IT60X0542811101000000123457').problema, /controllo/);
+  assert.match(iban('IT60X054281110100000012345').problema, /27/);
+});
+
+test('CAP: gli zeri che Excel toglie', () => {
+  assert.deepEqual(cap('09100'), { testo: '09100' });
+  assert.deepEqual(cap(9100), { testo: '09100', nota: 'rimesso lo zero iniziale che Excel aveva tolto' });
+  assert.deepEqual(cap('00187 '), { testo: '00187' });
+  assert.match(cap('123').problema, /5 cifre/);
 });

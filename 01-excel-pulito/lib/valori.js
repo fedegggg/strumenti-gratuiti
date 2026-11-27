@@ -261,3 +261,49 @@ export function email(v) {
   const testo = parti.map(p => p.testo).join('; ');
   return problemi.length ? { testo, problema: problemi.join('; ') } : { testo };
 }
+
+// Codici ---------------------------------------------------------------------
+
+const ZERI = 'rimesso lo zero iniziale che Excel aveva tolto';
+
+/** Codice fiscale di persona (16 caratteri) o partita IVA (11 cifre), con la verifica del controllo. */
+export function fiscale(v) {
+  if (typeof v === 'number') {
+    const p = String(Math.trunc(v));
+    if (p.length < 11) {
+      const conZeri = p.padStart(11, '0');
+      if (pivaValida(conZeri)) return { testo: conZeri, nota: ZERI };
+    }
+    v = p;
+  }
+  let c = spazi(String(v)).replace(/[^0-9A-Za-z]/g, '').toUpperCase();
+  if (!c) return { testo: '' };
+  if (/^IT\d{11}$/.test(c)) c = c.slice(2);
+  if (/^\d+$/.test(c)) {
+    if (c.length < 11 && pivaValida(c.padStart(11, '0'))) return { testo: c.padStart(11, '0'), nota: ZERI };
+    if (c.length !== 11) return { testo: c, problema: `una partita IVA ha 11 cifre, qui sono ${c.length}` };
+    return pivaValida(c) ? { testo: c } : { testo: c, problema: 'partita IVA non valida: la cifra di controllo non torna' };
+  }
+  if (c.length !== 16) return { testo: c, problema: `un codice fiscale ha 16 caratteri, qui sono ${c.length}` };
+  if (!/^[A-Z]{6}[0-9LMNPQRSTUV]{2}[A-Z][0-9LMNPQRSTUV]{2}[A-Z][0-9LMNPQRSTUV]{3}[A-Z]$/.test(c)) return { testo: c, problema: 'non ha la forma di un codice fiscale' };
+  return cfValido(c) ? { testo: c } : { testo: c, problema: 'codice fiscale non valido: il carattere di controllo non torna' };
+}
+
+/** IBAN senza spazi e in maiuscolo, con la verifica delle cifre di controllo. */
+export function iban(v) {
+  const c = spazi(String(v)).replace(/[^0-9A-Za-z]/g, '').toUpperCase().replace(/^IBAN/, '');
+  if (!c) return { testo: '' };
+  const paese = c.slice(0, 2);
+  const lunghezza = LUNGHEZZE_IBAN[paese];
+  if (!lunghezza) return { testo: c, problema: 'non comincia con la sigla di un paese (IT, DE, FR…)' };
+  if (c.length !== lunghezza) return { testo: c, problema: `un IBAN ${paese === 'IT' ? 'italiano' : `che comincia con ${paese}`} ha ${lunghezza} caratteri, qui sono ${c.length}` };
+  return ibanValido(c) ? { testo: c } : { testo: c, problema: "i caratteri di controllo non tornano: probabilmente c'è un errore di battitura" };
+}
+
+/** CAP a 5 cifre, con gli zeri iniziali che Excel toglie (09100 diventa 9100). */
+export function cap(v) {
+  if (typeof v === 'number' && Number.isInteger(v) && v > 0 && v < 10000) return { testo: String(v).padStart(5, '0'), nota: ZERI };
+  const c = spazi(String(v)).replace(/\s/g, '');
+  if (!c) return { testo: '' };
+  return /^\d{5}$/.test(c) ? { testo: c } : { testo: c, problema: 'un CAP ha 5 cifre' };
+}
