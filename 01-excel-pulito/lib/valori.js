@@ -147,3 +147,45 @@ export function stileNumeri(valori) {
   }
   return en > it ? 'en' : 'it';
 }
+
+// Maiuscole ------------------------------------------------------------------
+
+const PICCOLE = new Set(['di', 'da', 'del', 'dello', 'della', 'dei', 'degli', 'delle', 'dal', 'dallo', 'dalla', 'dai', 'dagli', 'dalle', 'e', 'ed', 'in', 'a', 'al', 'allo', 'alla', 'ai', 'agli', 'alle', 'su', 'sul', 'sullo', 'sulla', 'sui', 'sugli', 'sulle', 'nel', 'nello', 'nella', 'nei', 'negli', 'nelle', 'per', 'con', 'tra', 'fra', 'il', 'lo', 'la', 'i', 'gli', 'le', 'd', 'dell', 'dall', 'all', 'sull', 'nell', 'l']);
+const SIGLE = new Set(['srl', 'srls', 'spa', 'snc', 'sas', 'ss', 'sapa', 'scarl', 'scrl', 'scpa', 'asd', 'aps', 'onlus', 'odv', 'ets', 'iva', 'cap', 'cf', 'usa', 'ue', 'uk']);
+const PROVINCE = new Set('AG AL AN AO AP AQ AR AT AV BA BG BI BL BN BO BR BS BT BZ CA CB CE CH CL CN CO CR CS CT CZ EN FC FE FG FI FM FR GE GO GR IM IS KR LC LE LI LO LT LU MB MC ME MI MN MO MS MT NA NO NU OR PA PC PD PE PG PI PN PO PR PT PU PV PZ RA RC RE RG RI RM RN RO SA SI SO SP SR SS SU SV TA TE TN TO TP TR TS TV UD VA VB VC VE VI VR VT VV'.split(' '));
+
+const conLettere = s => /\p{L}/u.test(s);
+const tuttoUguale = s => s === s.toUpperCase() || s === s.toLowerCase();
+const capitale = w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase();
+
+/**
+ * Sistema un testo scritto TUTTO MAIUSCOLO o tutto minuscolo. Un testo con le maiuscole già miste non si tocca.
+ * 'persona': ogni parola con l'iniziale maiuscola (De Luca, D'Angelo). 'indirizzo': preposizioni minuscole, sigle maiuscole.
+ */
+export function maiuscole(s, tipo = 'persona') {
+  if (!conLettere(s) || !tuttoUguale(s)) return s;
+  const pezzi = s.split(/(\s+|[-/()&,;]+)/);
+  const parole = pezzi.map((p, i) => ({ p, i })).filter(x => x.i % 2 === 0 && x.p);
+  return pezzi.map((p, i) => {
+    if (i % 2 === 1 || !p) return p;
+    const posizione = parole.findIndex(x => x.i === i);
+    const prima = posizione === 0;
+    const ultima = posizione === parole.length - 1;
+    const minuscola = p.toLowerCase();
+    if (/\d/.test(p)) return p.toUpperCase();
+    if (/^(\p{L}\.)+\p{L}?\.?$/u.test(p) && p.replace(/\./g, '').length > 1) return p.toUpperCase();
+    if (tipo === 'indirizzo') {
+      if (SIGLE.has(minuscola)) return p.toUpperCase();
+      if (/^[ivx]+$/i.test(p) && p.length > 1 && !prima && !PICCOLE.has(minuscola)) return p.toUpperCase();
+      const traParentesi = pezzi[i - 1]?.endsWith('(') && pezzi[i + 1]?.startsWith(')');
+      const precedente = parole[posizione - 1]?.p.toLowerCase();
+      if (PROVINCE.has(p.toUpperCase()) && (traParentesi || (ultima && !prima && !PICCOLE.has(precedente)))) return p.toUpperCase();
+    }
+    return p.split(/(['’])/).map((parte, j, tutte) => {
+      if (j % 2 === 1) return parte;
+      const conApostrofo = tutte[j + 1] !== undefined;
+      const piccola = tipo === 'indirizzo' && !(prima && j === 0) && PICCOLE.has(parte.toLowerCase()) && (conApostrofo || tutte.length === 1);
+      return piccola ? parte.toLowerCase() : capitale(parte);
+    }).join('');
+  }).join('');
+}

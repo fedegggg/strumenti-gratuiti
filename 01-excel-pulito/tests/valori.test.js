@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { spazi, leggiData, stileDate, leggiNumero, stileNumeri } from '../lib/valori.js';
+import { spazi, leggiData, stileDate, leggiNumero, stileNumeri, maiuscole } from '../lib/valori.js';
 
 test('spazi: doppi, iniziali, finali, non separabili e invisibili', () => {
   assert.equal(spazi('  Mario   Rossi '), 'Mario Rossi');
@@ -97,4 +97,28 @@ test('stile dei numeri di una colonna', () => {
   assert.equal(stileNumeri(['1,234.56', '12.5', '1,000']), 'en');
   assert.equal(stileNumeri(['1.000', '2.000']), 'it');
   assert.equal(stileNumeri(['12.5', '3.75', '1.234']), 'en');
+});
+
+test('maiuscole: nomi di persona', () => {
+  assert.equal(maiuscole('ROSSI MARIO', 'persona'), 'Rossi Mario');
+  assert.equal(maiuscole('mario de luca', 'persona'), 'Mario De Luca');
+  assert.equal(maiuscole("D'ANGELO ANNA", 'persona'), "D'Angelo Anna");
+  assert.equal(maiuscole('MARIA-GRAZIA DI STEFANO', 'persona'), 'Maria-Grazia Di Stefano');
+  assert.equal(maiuscole('NICOLÒ CANTÙ', 'persona'), 'Nicolò Cantù');
+  assert.equal(maiuscole('Mario McDonald', 'persona'), 'Mario McDonald');
+});
+
+test('maiuscole: indirizzi, città e ditte', () => {
+  assert.equal(maiuscole('VIA DELLA REPUBBLICA 12', 'indirizzo'), 'Via della Repubblica 12');
+  assert.equal(maiuscole('SAN GIOVANNI IN FIORE (CS)', 'indirizzo'), 'San Giovanni in Fiore (CS)');
+  assert.equal(maiuscole('VIA XX SETTEMBRE 3/B', 'indirizzo'), 'Via XX Settembre 3/B');
+  assert.equal(maiuscole('ROSSI COSTRUZIONI SRL', 'indirizzo'), 'Rossi Costruzioni SRL');
+  assert.equal(maiuscole('bianchi & figli s.n.c.', 'indirizzo'), 'Bianchi & Figli S.N.C.');
+  assert.equal(maiuscole("VIALE DELL'ARTIGIANATO", 'indirizzo'), "Viale dell'Artigianato");
+  assert.equal(maiuscole('CAGLIARI CA', 'indirizzo'), 'Cagliari CA');
+});
+
+test('maiuscole: un testo già scritto a modo non si tocca', () => {
+  assert.equal(maiuscole('Via dei Mille 4', 'indirizzo'), 'Via dei Mille 4');
+  assert.equal(maiuscole('Mario de Luca', 'persona'), 'Mario de Luca');
 });
