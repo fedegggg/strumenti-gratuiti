@@ -217,7 +217,13 @@ export function pulisci(righe, opzioni = {}) {
     }
     for (const gruppo of dove.values()) {
       if (gruppo.length < 2) continue;
-      for (const r of gruppo) r.celle[j].avviso = `${CHIAVI[col.tipo]} ${elencoRighe(gruppo.filter(x => x !== r).map(x => x.numero))}`;
+      // Al massimo tre righe per nome: con migliaia di ripetizioni l'elenco intero non servirebbe a nessuno.
+      const primi = gruppo.slice(0, 4).map(x => x.numero);
+      for (const r of gruppo) {
+        const altri = primi.filter(n => n !== r.numero).slice(0, 3);
+        const resto = gruppo.length - 1 - altri.length;
+        r.celle[j].avviso = `${CHIAVI[col.tipo]} ${resto ? `alle righe ${altri.join(', ')} e in altre ${numeroIt(resto)}` : elencoRighe(altri)}`;
+      }
     }
   });
 

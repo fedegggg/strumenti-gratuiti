@@ -142,3 +142,19 @@ test('tabella vuota', () => {
   assert.deepEqual(r.intestazioni, []);
   assert.deepEqual(r.righe, []);
 });
+
+test('un codice ripetuto tante volte: avviso corto, elenco limitato', () => {
+  const righe = [['Nome', 'CF'], ...Array.from({ length: 6 }, (_, i) => [`Persona ${i}`, 'RSSMRA80A01H501U'])];
+  const r = pulisci(righe);
+  assert.equal(r.righe[0].celle[1].avviso, 'lo stesso codice compare anche alle righe 3, 4, 5 e in altre 2');
+  assert.equal(r.righe[5].celle[1].avviso, 'lo stesso codice compare anche alle righe 2, 3, 4 e in altre 2');
+});
+
+test('ventimila righe in pochi secondi', () => {
+  const righe = [['Nome', 'Email', 'CF', 'Data']];
+  for (let i = 0; i < 20000; i++) righe.push([`ROSSI MARIO ${i}`, 'mario@esempio.it', 'RSSMRA80A01H501U', '5/3/24']);
+  const inizio = Date.now();
+  const r = pulisci(righe);
+  assert.equal(r.righe.length, 20000);
+  assert.ok(Date.now() - inizio < 3000, `${Date.now() - inizio} ms`);
+});
