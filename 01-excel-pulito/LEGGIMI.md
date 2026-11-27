@@ -1,5 +1,7 @@
 # 01. Il tuo Excel in 10 secondi
 
+**Provalo:** [fgarau.dev/strumenti/excel](https://fgarau.dev/strumenti/excel/)
+
 Settimana 1 dei 24 progetti. Si trascina un elenco Excel o CSV (clienti, soci, fornitori) e si scarica lo stesso elenco pulito. Tutto succede nel browser: il file non esce dal computer e non viene salvato niente.
 
 ## Cosa fa

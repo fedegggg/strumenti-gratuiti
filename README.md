@@ -13,9 +13,11 @@ Le regole sono le stesse per tutti.
 
 | | Strumento | Cosa fa |
 |---|---|---|
-| 01 | [Il tuo Excel in 10 secondi](01-excel-pulito/) | Pulisce un elenco Excel o CSV: date, numeri, spazi, maiuscole e doppioni. Segna in rosso codici fiscali, partite IVA, IBAN ed email sbagliati, e nel file scaricato elenca ogni modifica. |
+| 01 | Il tuo Excel in 10 secondi<br>[prova](https://fgarau.dev/strumenti/excel/), [codice](01-excel-pulito/) | Pulisce un elenco Excel o CSV: date, numeri, spazi, maiuscole e doppioni. Segna in rosso codici fiscali, partite IVA, IBAN ed email sbagliati, e nel file scaricato elenca ogni modifica. |
 
 Gli altri arrivano una settimana alla volta.
+
+Ognuno si usa direttamente su [fgarau.dev](https://fgarau.dev/#lavori), senza installare niente.
 
 ## Provarli sul proprio computer
 
