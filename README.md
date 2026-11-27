@@ -1,0 +1,45 @@
+# Strumenti gratuiti
+
+Ventiquattro piccoli strumenti per chi passa le giornate tra fatture, elenchi, documenti e conti: studi professionali, artigiani, piccole imprese. Ne esce uno a settimana, e ognuno risolve un problema solo, fatto bene.
+
+Le regole sono le stesse per tutti.
+
+- **Lavorano nel browser.** I file non escono dal computer. Ogni pagina ha una Content Security Policy che le vieta di collegarsi a internet: anche volendo, non potrebbe spedire i dati da nessuna parte. Per provarlo basta staccare il Wi-Fi.
+- **Non salvano niente.** Niente account, niente registrazione, niente cookie. Quando chiudi la scheda non resta nulla.
+- **Niente intelligenza artificiale.** Con lo stesso file si ottiene lo stesso risultato, e lo strumento dice che cosa ha cambiato e perché.
+- **Sono gratis**, e il codice è tutto qui.
+
+## Gli strumenti
+
+| | Strumento | Cosa fa |
+|---|---|---|
+| 01 | [Il tuo Excel in 10 secondi](01-excel-pulito/) | Pulisce un elenco Excel o CSV: date, numeri, spazi, maiuscole e doppioni. Segna in rosso codici fiscali, partite IVA, IBAN ed email sbagliati, e nel file scaricato elenca ogni modifica. |
+
+Gli altri arrivano una settimana alla volta.
+
+## Provarli sul proprio computer
+
+Le pagine non hanno bisogno di installazioni: basta servirle da una cartella.
+
+```sh
+python3 -m http.server 8000
+```
+
+Poi si apre `http://localhost:8000/01-excel-pulito/`.
+
+Per i test servono Node.js 20 o successivo e, per quelli nel browser, Playwright.
+
+```sh
+npm test            # test unitari
+npm run test:e2e    # prove nel browser, al telefono e al computer
+```
+
+## Com'è fatto
+
+HTML, CSS e JavaScript, senza framework e senza passaggi di compilazione. Ogni strumento sta nella sua cartella, con un `LEGGIMI.md` che spiega come funziona, cosa resta da fare e cosa ho imparato facendolo.
+
+In `assets/` ci sono le parti comuni: colori e misure, i font in locale (Bricolage Grotesque, Outfit, Ubuntu Mono) e le librerie esterne, ciascuna con la sua licenza: [SheetJS](https://sheetjs.com/) per i file Excel e [fflate](https://github.com/101arrowz/fflate) per gli zip.
+
+## Chi li fa
+
+Sono Federico Garau. Costruisco siti, app su misura e automazioni per piccole imprese e professionisti. Il resto del lavoro è su [fgarau.dev](https://fgarau.dev/).
