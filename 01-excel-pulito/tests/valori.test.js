@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { spazi, leggiData, stileDate, leggiNumero, stileNumeri, maiuscole, telefono } from '../lib/valori.js';
+import { spazi, leggiData, stileDate, leggiNumero, stileNumeri, maiuscole, telefono, email } from '../lib/valori.js';
 
 test('spazi: doppi, iniziali, finali, non separabili e invisibili', () => {
   assert.equal(spazi('  Mario   Rossi '), 'Mario Rossi');
@@ -138,4 +138,16 @@ test('telefono: numeri che non tornano', () => {
   assert.match(telefono('12345').problema, /cifre/);
   assert.match(telefono('70123456').problema, /0 iniziale/);
   assert.match(telefono('chiamare dopo le 18').problema, /non è un numero/);
+});
+
+test('email: minuscole, spazi, mailto e refusi comuni', () => {
+  assert.deepEqual(email(' Mario.Rossi@Gmail.com '), { testo: 'mario.rossi@gmail.com' });
+  assert.deepEqual(email('mailto:info@esempio.it'), { testo: 'info@esempio.it' });
+  assert.deepEqual(email('mario rossi@esempio.it'), { testo: 'mariorossi@esempio.it' });
+  assert.deepEqual(email('a@esempio.it; b@esempio.it'), { testo: 'a@esempio.it; b@esempio.it' });
+  assert.match(email('mario.rossi@gmail.con').problema, /gmail\.com/);
+  assert.match(email('mario.rossi@hotmial.it').problema, /hotmail\.it/);
+  assert.match(email('mario.rossi.gmail.com').problema, /chiocciola/);
+  assert.match(email('mario@rossi').problema, /dominio/);
+  assert.match(email('a@@b.it').problema, /chiocciola/);
 });

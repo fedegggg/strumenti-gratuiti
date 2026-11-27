@@ -225,3 +225,39 @@ export function telefono(v) {
   const prefisso = gruppi.length > 1 && /^0\d{1,3}$/.test(gruppi[0]) ? gruppi[0] : /^0[26]/.test(cifre) ? cifre.slice(0, 2) : '';
   return { testo: internazionale + (prefisso ? `${prefisso} ${cifre.slice(prefisso.length)}` : cifre) };
 }
+
+// Email ----------------------------------------------------------------------
+
+const REFUSI = {
+  'gmail.con': 'gmail.com', 'gmail.co': 'gmail.com', 'gmail.cm': 'gmail.com', 'gmial.com': 'gmail.com', 'gmal.com': 'gmail.com', 'gmai.com': 'gmail.com', 'gamil.com': 'gmail.com', 'gnail.com': 'gmail.com', 'gmail.it': 'gmail.com',
+  'hotmial.it': 'hotmail.it', 'hotmal.it': 'hotmail.it', 'hotmail.con': 'hotmail.com', 'hotmial.com': 'hotmail.com', 'hotmai.it': 'hotmail.it',
+  'libero.con': 'libero.it', 'liber.it': 'libero.it', 'libreo.it': 'libero.it', 'libero.ti': 'libero.it',
+  'yaho.it': 'yahoo.it', 'yahoo.con': 'yahoo.com', 'yhaoo.it': 'yahoo.it',
+  'outlok.it': 'outlook.it', 'outlok.com': 'outlook.com', 'outlook.con': 'outlook.com',
+  'icloud.con': 'icloud.com', 'iclod.com': 'icloud.com', 'tiscali.con': 'tiscali.it', 'alice.con': 'alice.it', 'virgilio.con': 'virgilio.it', 'live.con': 'live.com', 'live.ti': 'live.it'
+};
+
+function unaEmail(s) {
+  const e = s.replace(/^mailto:/i, '').replace(/\s+/g, '').toLowerCase().replace(/^[<"']+|[>"'.,]+$/g, '');
+  const chiocciole = (e.match(/@/g) || []).length;
+  if (chiocciole === 0) return { testo: e, problema: 'manca la chiocciola @' };
+  if (chiocciole > 1) return { testo: e, problema: 'ha più di una chiocciola @' };
+  const [chi, dominio] = e.split('@');
+  if (!chi) return { testo: e, problema: 'manca il nome prima della chiocciola' };
+  if (!/^[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}$/.test(dominio)) return { testo: e, problema: 'il dominio dopo la chiocciola è incompleto' };
+  if (REFUSI[dominio]) return { testo: e, problema: `forse è @${REFUSI[dominio]}` };
+  if (/\.(con|cm|cmo|ocm)$/.test(dominio)) return { testo: e, problema: `forse finisce con .com` };
+  return { testo: e };
+}
+
+/** Email in minuscolo, senza spazi né «mailto:». Più indirizzi nella stessa cella restano separati da «; ». */
+export function email(v) {
+  const s = spazi(String(v));
+  if (!s) return { testo: '' };
+  const parti = s.split(/\s*[;,]\s*/).filter(Boolean)
+    .flatMap(p => { const pezzi = p.split(/\s+/); return pezzi.length > 1 && pezzi.every(x => x.includes('@')) ? pezzi : [p]; })
+    .map(unaEmail);
+  const problemi = parti.filter(p => p.problema).map(p => (parti.length > 1 ? `${p.testo}: ${p.problema}` : p.problema));
+  const testo = parti.map(p => p.testo).join('; ');
+  return problemi.length ? { testo, problema: problemi.join('; ') } : { testo };
+}
