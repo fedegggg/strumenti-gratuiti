@@ -17,3 +17,71 @@ export function spazi(s) {
     .join('\n')
     .trim();
 }
+
+// Date -----------------------------------------------------------------------
+
+const MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
+const GIORNI = /^(lunedì|lunedi|martedì|martedi|mercoledì|mercoledi|giovedì|giovedi|venerdì|venerdi|sabato|domenica|lun|mar|mer|gio|ven|sab|dom)\.?,?\s+/i;
+
+const bisestile = a => (a % 4 === 0 && a % 100 !== 0) || a % 400 === 0;
+const giorniDel = (a, m) => [31, bisestile(a) ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][m - 1];
+const valida = (a, m, g) => (a >= 1800 && a <= 2200 && m >= 1 && m <= 12 && g >= 1 && g <= giorniDel(a, m) ? { a, m, g } : null);
+
+function anno4(s, annoCorrente) {
+  const n = Number(s);
+  if (s.length === 4) return n;
+  return 2000 + n <= annoCorrente + 10 ? 2000 + n : 1900 + n;
+}
+
+function mese(nome) {
+  const n = nome.toLowerCase().replace(/\.$/, '');
+  if (n.length < 3) return 0;
+  const i = MESI.findIndex(m => m === n || (n.length <= 4 && m.startsWith(n)));
+  return i + 1;
+}
+
+export const DMY = /^(\d{1,2})[/.\- ](\d{1,2})[/.\- ](\d{4}|\d{2})(?:[ T,]+\d{1,2}[:.]\d{2}(?:[:.]\d{2})?)?$/;
+
+/**
+ * Legge una data in tutte le forme comuni. `ordine` è 'gm' (giorno prima, all'italiana) o 'mg' (all'americana).
+ * @returns {{a:number, m:number, g:number}|null}
+ */
+export function leggiData(v, ordine = 'gm', annoCorrente = new Date().getFullYear()) {
+  if (v && typeof v === 'object' && 'seriale' in v) {
+    const d = new Date(Date.UTC(1899, 11, 30) + Math.floor(v.seriale) * 86400000);
+    return valida(d.getUTCFullYear(), d.getUTCMonth() + 1, d.getUTCDate());
+  }
+  if (typeof v !== 'string') return null;
+  const s = spazi(v).replace(GIORNI, '');
+  let r;
+  if ((r = s.match(/^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})(?:[ T].*)?$/))) return valida(+r[1], +r[2], +r[3]);
+  if ((r = s.match(DMY))) {
+    const [x, y] = ordine === 'mg' ? [+r[2], +r[1]] : [+r[1], +r[2]];
+    return valida(anno4(r[3], annoCorrente), y, x);
+  }
+  if ((r = s.match(/^(\d{4})(\d{2})(\d{2})$/)) && +r[1] >= 1900 && +r[1] <= 2100) {
+    const d = valida(+r[1], +r[2], +r[3]);
+    if (d) return d;
+  }
+  if ((r = s.match(/^(\d{2})(\d{2})(\d{4})$/))) return valida(+r[3], +r[2], +r[1]);
+  if ((r = s.match(/^(\d{1,2})\s*[°º]?\s+([a-zà-ù]+\.?)\s+(\d{4}|\d{2})$/i))) {
+    const m = mese(r[2]);
+    return m ? valida(anno4(r[3], annoCorrente), m, +r[1]) : null;
+  }
+  return null;
+}
+
+/** Decide se una colonna scrive le date col giorno prima ('gm') o col mese prima ('mg'). Nel dubbio, all'italiana. */
+export function stileDate(valori) {
+  let gm = 0, mg = 0;
+  for (const v of valori) {
+    const r = typeof v === 'string' && spazi(v).match(DMY);
+    if (!r) continue;
+    if (+r[1] > 12 && +r[2] <= 12) gm++;
+    if (+r[2] > 12 && +r[1] <= 12) mg++;
+  }
+  return mg > 0 && gm === 0 ? 'mg' : 'gm';
+}
+
+export const dataIt = d => `${String(d.g).padStart(2, '0')}/${String(d.m).padStart(2, '0')}/${d.a}`;
+export const seriale = d => (Date.UTC(d.a, d.m - 1, d.g) - Date.UTC(1899, 11, 30)) / 86400000;
