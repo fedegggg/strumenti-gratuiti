@@ -1,5 +1,11 @@
 // Prove nel browser: `npm run test:e2e` dalla cartella Progetti 24
 const { defineConfig, devices } = require('@playwright/test');
+const { existsSync } = require('node:fs');
+
+// WebKit solo se è installato (npx playwright install webkit).
+let conWebkit = false;
+try { conWebkit = existsSync(require('playwright-core').webkit.executablePath()); } catch {}
+
 module.exports = defineConfig({
   testDir: '.',
   testMatch: '*.spec.cjs',
@@ -8,7 +14,9 @@ module.exports = defineConfig({
   projects: [
     { name: 'chromium-telefono', use: { ...devices['Desktop Chrome'], viewport: { width: 390, height: 844 } } },
     { name: 'chromium-computer', use: { ...devices['Desktop Chrome'], viewport: { width: 1280, height: 800 } } },
-    { name: 'webkit-telefono', use: { ...devices['Desktop Safari'], viewport: { width: 390, height: 844 } } },
-    { name: 'webkit-computer', use: { ...devices['Desktop Safari'], viewport: { width: 1280, height: 800 } } }
+    ...(conWebkit ? [
+      { name: 'webkit-telefono', use: { ...devices['Desktop Safari'], viewport: { width: 390, height: 844 } } },
+      { name: 'webkit-computer', use: { ...devices['Desktop Safari'], viewport: { width: 1280, height: 800 } } }
+    ] : [])
   ]
 });
