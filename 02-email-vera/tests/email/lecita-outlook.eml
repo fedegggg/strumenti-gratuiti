@@ -1,0 +1,33 @@
+Received: from AM9PR01MB1234.eurprd01.prod.outlook.example (2603:10a6:20b:1::10) by
+ DB9PR01MB5678.eurprd01.prod.outlook.example with HTTPS; Wed, 2 Dec 2026
+ 08:30:12 +0000
+Received: from DU2PEPF00001234.eurprd01.prod.outlook.example (2603:10a6:10:1::2)
+ by AM9PR01MB1234.eurprd01.prod.outlook.example (2603:10a6:20b:1::10) with
+ Microsoft SMTP Server; Wed, 2 Dec 2026 08:30:11 +0000
+Authentication-Results: spf=pass (sender IP is 203.0.113.44)
+ smtp.mailfrom=bounce.negozioverde.example; dkim=pass (signature was verified)
+ header.d=negozioverde.example;dmarc=pass action=none
+ header.from=negozioverde.example;compauth=pass reason=100
+Received-SPF: Pass (protection.outlook.example: domain of
+ bounce.negozioverde.example designates 203.0.113.44 as permitted sender)
+ receiver=protection.outlook.example; client-ip=203.0.113.44;
+ helo=out.negozioverde.example;
+Received: from out.negozioverde.example (203.0.113.44) by
+ DU2PEPF00001234.mail.protection.outlook.example (10.167.8.1) with Microsoft SMTP
+ Server; Wed, 2 Dec 2026 08:30:10 +0000
+DKIM-Signature: v=1; a=rsa-sha256; d=negozioverde.example; s=nv; c=relaxed/relaxed;
+ h=from:subject:date; bh=finta; b=finta
+From: Negozio Verde <novita@negozioverde.example>
+Reply-To: Servizio clienti <clienti@negozioverde.example>
+To: Mario Rossi <mario.rossi@outlook.example>
+Subject: =?ISO-8859-1?Q?Le_novit=E0_di_dicembre?=
+Date: Wed, 2 Dec 2026 09:30:05 +0100
+MIME-Version: 1.0
+Content-Type: text/html; charset="ISO-8859-1"
+Content-Transfer-Encoding: quoted-printable
+
+<html><body><p>Ciao Mario, ecco le novit=E0 di dicembre.</p>
+<p><a href=3D"https://eur01.safelinks.protection.outlook.com/?url=3Dhttps%3A%2F%2F=
+www.negozioverde.example%2Fdicembre&amp;data=3D05">www.negozioverde.example</a></p>
+<p><a href=3D"https://www.negozioverde.example/disiscriviti?u=3D1">Non vuoi pi=F9 ricevere queste email?</a></p>
+</body></html>

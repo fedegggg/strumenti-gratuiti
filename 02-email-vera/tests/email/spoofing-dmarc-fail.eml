@@ -1,0 +1,22 @@
+Delivered-To: anna.bianchi@gmail.com
+Received: by 2002:a05:6400:1a2b:b0:1c3:abcd:1234 with SMTP id x11csp999ecq;
+        Thu, 3 Dec 2026 02:01:40 -0800 (PST)
+Return-Path: <noreply@spedizioni-veloci.example>
+Received: from spedizioni-veloci.example ([198.51.100.200])
+        by mx.google.com with ESMTP id z9si1ejb.2026.12.03.02.01.39
+        for <anna.bianchi@gmail.com>;
+        Thu, 03 Dec 2026 02:01:39 -0800 (PST)
+Received-SPF: fail (google.com: domain of noreply@spedizioni-veloci.example does not designate 198.51.100.200 as permitted sender) client-ip=198.51.100.200;
+Authentication-Results: mx.google.com;
+       spf=fail (google.com: domain of noreply@spedizioni-veloci.example does not designate 198.51.100.200 as permitted sender) smtp.mailfrom=noreply@spedizioni-veloci.example;
+       dmarc=fail (p=REJECT sp=REJECT dis=QUARANTINE) header.from=bancaesempio.example
+From: Banca Esempio <avvisi@bancaesempio.example>
+To: anna.bianchi@gmail.com
+Subject: Il tuo conto sarà sospeso
+Date: Thu, 3 Dec 2026 11:01:30 +0100
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Gentile cliente, il suo conto verrà sospeso entro oggi.
+Acceda subito per confermare i suoi dati: http://198.51.100.200/bancaesempio/accesso

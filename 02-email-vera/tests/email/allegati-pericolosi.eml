@@ -1,0 +1,48 @@
+Received: from mx.esempio.example (mx.esempio.example [192.0.2.1])
+        by imap.esempio.example with LMTP; Tue, 1 Dec 2026 12:00:05 +0100
+Authentication-Results: mx.esempio.example;
+	spf=softfail smtp.mailfrom=ordini@spedizioni-ordini.example;
+	dkim=none;
+	dmarc=none header.from=spedizioni-ordini.example
+From: Ufficio ordini <ordini@spedizioni-ordini.example>
+To: info@esempio.example
+Subject: Ordine confermato
+Date: Tue, 1 Dec 2026 12:00:00 +0100
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="AA"
+
+--AA
+Content-Type: text/plain; charset=utf-8
+
+In allegato i documenti dell'ordine.
+--AA
+Content-Type: application/octet-stream; name="fattura.pdf.exe"
+Content-Disposition: attachment; filename="fattura.pdf.exe"
+Content-Transfer-Encoding: base64
+
+TVqQAAMAAAAEAAAA
+--AA
+Content-Type: application/zip
+Content-Disposition: attachment; filename*=utf-8''documenti%20ordine.zip
+Content-Transfer-Encoding: base64
+
+UEsDBAoAAAAAAA==
+--AA
+Content-Type: application/vnd.ms-word.document.macroEnabled.12
+Content-Disposition: attachment; filename="ordine.docm"
+Content-Transfer-Encoding: base64
+
+UEsDBAoAAAAAAA==
+--AA
+Content-Type: text/html; name="=?UTF-8?B?cGFnYW1lbnRvLmh0bWw=?="
+Content-Disposition: attachment
+Content-Transfer-Encoding: base64
+
+PGh0bWw+PC9odG1sPg==
+--AA
+Content-Type: application/octet-stream
+Content-Disposition: attachment; filename*=utf-8''ricevuta%E2%80%AEfdp.exe
+Content-Transfer-Encoding: base64
+
+TVqQAAMAAAAEAAAA
+--AA--

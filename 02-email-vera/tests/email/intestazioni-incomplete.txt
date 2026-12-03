@@ -1,0 +1,6 @@
+From: Laura Neri <laura.neri@studioneri.example>
+To: Mario Rossi <mario.rossi@esempio.example>
+Subject: Documenti per la pratica
+Date: Fri, 27 Nov 2026 11:20:00 +0100
+Received: from mail.studioneri.example (mail.studioneri.example [192.0.2.33])
+	by mx.esempio.example with ESMTPS; Fri, 27 Nov 2026 11:20:03 +0100

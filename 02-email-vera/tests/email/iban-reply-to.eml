@@ -1,0 +1,23 @@
+Delivered-To: contabilita@brotem.example
+Received: from mx.brotem.example (mx.brotem.example [192.0.2.80])
+        by imap.brotem.example with LMTP; Wed, 2 Dec 2026 15:42:10 +0100
+Authentication-Results: mx.brotem.example;
+	dkim=pass header.d=fornitorerossi.example header.s=default;
+	spf=pass smtp.mailfrom=amministrazione@fornitorerossi.example;
+	dmarc=pass (p=none) header.from=fornitorerossi.example
+Received: from webmail.fornitorerossi.example (webmail.fornitorerossi.example [203.0.113.9])
+        by mx.brotem.example with ESMTPS; Wed, 2 Dec 2026 15:42:08 +0100
+From: Forniture Rossi <amministrazione@fornitorerossi.example>
+Reply-To: amministrazione.fornitorerossi@gmail.com
+To: contabilita@brotem.example
+Subject: Variazione coordinate bancarie
+Date: Wed, 2 Dec 2026 15:42:01 +0100
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: base64
+
+QnVvbmdpb3JubywKdmkgaW5mb3JtaWFtbyBjaGUgYWJiaWFtbyBjYW1iaWF0byBiYW5jYS4gUGVy
+IGkgcHJvc3NpbWkgcGFnYW1lbnRpIHVzYXRlIGlsIG51b3ZvIElCQU4gSVQ2MCBYMDU0IDI4MTEg
+MTAxMCAwMDAwIDAxMjMgNDU2LgpJbCBjb250byBwcmVjZWRlbnRlIG5vbiDDqCBwacO5IGF0dGl2
+by4gw4ggdXJnZW50ZTogc2FsZGF0ZSBsYSBmYXR0dXJhIGVudHJvIG9nZ2kuCgpBbW1pbmlzdHJh
+emlvbmUgRm9ybml0dXJlIFJvc3NpCg==

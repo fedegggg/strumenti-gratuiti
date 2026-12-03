@@ -1,0 +1,26 @@
+Delivered-To: contabilita@brotem.example
+Received: from mx.brotem.example (mx.brotem.example [192.0.2.80])
+        by imap.brotem.example with LMTP; Mon, 30 Nov 2026 10:05:44 +0100
+Authentication-Results: mx.brotem.example;
+	dkim=pass header.d=broterm.example header.s=mail;
+	spf=pass smtp.mailfrom=direzione@broterm.example;
+	dmarc=pass (p=reject) header.from=broterm.example
+Received: from mail.broterm.example (mail.broterm.example [198.51.100.66])
+        by mx.brotem.example with ESMTPS; Mon, 30 Nov 2026 10:05:41 +0100
+From: Paolo Verdi <direzione@broterm.example>
+To: Ufficio contabilità <contabilita@brotem.example>
+Subject: Re: bonifico fornitore
+Date: Mon, 30 Nov 2026 10:05:30 +0100
+MIME-Version: 1.0
+Content-Type: text/plain; charset=iso-8859-1
+Content-Transfer-Encoding: quoted-printable
+
+Ciao, procedi pure con il bonifico di oggi, =E8 riservato: non parlarne con =
+nessuno finch=E9 non chiudiamo.
+
+Paolo
+
+-----Messaggio originale-----
+Da: Paolo Verdi <p.verdi@brotem.example>
+Inviato: venerd=EC 27 novembre 2026 17:12
+Oggetto: bonifico fornitore

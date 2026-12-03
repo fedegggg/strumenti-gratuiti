@@ -1,0 +1,32 @@
+Delivered-To: anna.bianchi@gmail.com
+Return-Path: <bounce@invii-massivi.example>
+Received: from invii-massivi.example (invii-massivi.example [198.51.100.150])
+        by mx.google.com with ESMTP id k1si2ejb.2026.12.02.07.20.11
+        for <anna.bianchi@gmail.com>;
+        Wed, 02 Dec 2026 07:20:11 -0800 (PST)
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@invii-massivi.example header.s=k1;
+       spf=pass smtp.mailfrom=bounce@invii-massivi.example;
+       dmarc=pass (p=NONE) header.from=poste-italiane-verifica.example
+From: "Poste Italiane" <notifiche@poste-italiane-verifica.example>
+To: anna.bianchi@gmail.com
+Subject: =?UTF-8?Q?Il_tuo_pacco_=C3=A8_in_giacenza?=
+Date: Wed, 2 Dec 2026 16:20:05 +0100
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="b1"
+
+--b1
+Content-Type: text/plain; charset=utf-8
+
+Il tuo pacco è in giacenza. Paga 1,99 euro per la nuova consegna.
+--b1
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: base64
+
+PHA+SWwgdHVvIHBhY2NvIMOoIGluIGdpYWNlbnphLjwvcD4KPHA+PGEgaHJlZj0iaHR0cDovLzE5
+OC41MS4xMDAuMjMvcG9zdGUvYWNjZXNzbyI+aHR0cHM6Ly93d3cucG9zdGUuaXQvYWNjZWRpPC9h
+PjwvcD4KPHA+PGEgaHJlZj0iaHR0cHM6Ly94bi0tcHN0ZS01NWQuZXhhbXBsZS90cmFjY2lhIj5U
+cmFjY2lhIGxhIHNwZWRpemlvbmU8L2E+PC9wPgo8cD48YSBocmVmPSJodHRwczovL2JpdC5seS8z
+ZXNlbXBpbyI+UGFnYSAxLDk5ICZldXJvOzwvYT48L3A+CjxwPjxhIGhyZWY9Imh0dHBzOi8vd3d3
+LnBvc3RlLml0LmNvbnNlZ25lLmV4YW1wbGUvIj53d3cucG9zdGUuaXQ8L2E+PC9wPgo=
+--b1--
