@@ -1,9 +1,11 @@
 const { test, expect } = require('@playwright/test');
-const { mkdtempSync, writeFileSync, readFileSync } = require('node:fs');
+const { mkdtempSync, writeFileSync, readFileSync, existsSync } = require('node:fs');
 const { tmpdir } = require('node:os');
 const { join } = require('node:path');
 
-const email = nome => join(__dirname, '..', 'email', nome);
+// Le email d'esempio: tests/email qui, tests/email/email nel sito (dove la cartella dei test si chiama come lo strumento).
+const dati = [join(__dirname, '..', 'email'), join(__dirname, '..', 'email', 'email')].find(d => existsSync(join(d, 'lecita-gmail.eml')));
+const email = nome => join(dati, nome);
 let cartella;
 test.beforeAll(() => {
   cartella = mkdtempSync(join(tmpdir(), 'email-e2e-'));
