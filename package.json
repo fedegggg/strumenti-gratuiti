@@ -4,6 +4,6 @@
   "type": "module",
   "scripts": {
     "test": "node --test \"*/tests/*.test.js\"",
-    "test:e2e": "npx playwright test -c 01-excel-pulito/tests/e2e/playwright.config.cjs"
+    "test:e2e": "npx playwright test -c 01-excel-pulito/tests/e2e/playwright.config.cjs && npx playwright test -c 02-email-vera/tests/e2e/playwright.config.cjs"
   }
 }
