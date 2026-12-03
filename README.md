@@ -14,6 +14,7 @@ Le regole sono le stesse per tutti.
 | | Strumento | Cosa fa |
 |---|---|---|
 | 01 | Il tuo Excel in 10 secondi<br>[prova](https://fgarau.dev/strumenti/excel/), [codice](01-excel-pulito/) | Pulisce un elenco Excel o CSV: date, numeri, spazi, maiuscole e doppioni. Segna in rosso codici fiscali, partite IVA, IBAN ed email sbagliati, e nel file scaricato elenca ogni modifica. |
+| 02 | Questa email è vera?<br>[prova](https://fgarau.dev/strumenti/email/), [codice](02-email-vera/) | Si incollano le intestazioni di un'email o si trascina il file .eml: dice se il mittente è vero (SPF, DKIM e DMARC), se le risposte vanno altrove, se il dominio è un sosia e se link e allegati nascondono un trucco. Pensato per la truffa dell'IBAN cambiato. |
 
 Gli altri arrivano una settimana alla volta.
 
@@ -27,7 +28,7 @@ Le pagine non hanno bisogno di installazioni: basta servirle da una cartella.
 python3 -m http.server 8000
 ```
 
-Poi si apre `http://localhost:8000/01-excel-pulito/`.
+Poi si apre `http://localhost:8000/01-excel-pulito/` o `http://localhost:8000/02-email-vera/`.
 
 Per i test servono Node.js 20 o successivo e, per quelli nel browser, Playwright.
 
