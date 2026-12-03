@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Questa email è vera? Controlla mittente, link e allegati | Federico Garau</title>
+<meta name="description" content="Incolla le intestazioni di un'email o trascina il file .eml: ti dico se arriva davvero da chi dice di essere. SPF, DKIM e DMARC, domini sosia, link e allegati spiegati in italiano. Gratis, l'email resta sul tuo computer.">
+<meta property="og:title" content="Questa email è vera?">
+<meta property="og:description" content="Mittente falsificato, dominio sosia, IBAN cambiato, link che portano altrove: il controllo spiegato in italiano. L'email resta sul tuo computer.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:image" content="https://fgarau.dev/strumenti/email/anteprima.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#333333">
+<link rel="canonical" href="https://fgarau.dev/strumenti/email/">
+<link rel="icon" href="icona.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Questa email è vera?",
+  "url": "https://fgarau.dev/strumenti/email/",
+  "description": "Controlla le intestazioni o il file .eml di un'email: SPF, DKIM e DMARC, Reply-To, domini sosia, link e allegati, con un verdetto spiegato in italiano. L'email resta sul computer.",
+  "applicationCategory": "SecurityApplication",
+  "operatingSystem": "Qualsiasi browser moderno",
+  "inLanguage": "it",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+  "author": { "@type": "Person", "name": "Federico Garau", "url": "https://fgarau.dev/" }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#contenuto">Vai al contenuto</a>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="https://fgarau.dev/">Federico Garau</a>
+    <nav aria-label="Sito"><a href="https://fgarau.dev/#lavori">Altri strumenti</a></nav>
+  </div>
+</header>
+
+<main id="contenuto" class="wrap">
+  <div class="intro">
+    <h1>Questa email è vera?</h1>
+    <p class="lead">Incolla le intestazioni di un'email o trascina il file .eml. Ti dico se arriva davvero da chi dice di essere, se le risposte finiscono altrove e se link e allegati nascondono un trucco. L'email resta sul tuo computer.</p>
+  </div>
+
+  <section id="carica" class="carica" aria-label="Controlla un'email">
+    <div class="entrata">
+      <div class="incolla">
+        <label for="incollato" class="incolla-titolo">Incolla qui le intestazioni</label>
+        <textarea id="incollato" rows="9" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Received: from mail.esempio.it …&#10;Authentication-Results: …&#10;From: Mario Rossi &lt;mario.rossi@esempio.it&gt;"></textarea>
+        <div class="incolla-azioni">
+          <button type="button" class="btn btn-main" data-azione="controlla">Controlla l'email</button>
+          <span class="muted nota">Va bene anche l'email intera, con il testo.</span>
+        </div>
+      </div>
+      <div class="zona">
+        <svg class="zona-segno" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><path d="M5 9h22v15H5z M5 9l11 8 11-8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        <p class="zona-titolo"><span class="col-mouse">Oppure trascina qui il file .eml</span><span class="col-tocco">Oppure scegli il file .eml</span></p>
+        <p class="muted zona-nota">Con il file controllo anche link e allegati.</p>
+        <label class="btn btn-ghost scegli" for="scegli">Scegli il file</label>
+        <input type="file" id="scegli" accept=".eml,.txt,.msg,message/rfc822,text/plain">
+      </div>
+    </div>
+
+    <p id="errore" class="errore" role="alert"></p>
+    <p id="lettura" class="lettura" aria-live="polite" hidden>Sto controllando l'email…</p>
+
+    <div class="esempi">
+      <p class="muted">Prova con un esempio, con dati finti:</p>
+      <ul>
+        <li><button type="button" class="link" data-esempio="iban">la truffa dell'IBAN</button></li>
+        <li><button type="button" class="link" data-esempio="pacco">il pacco in giacenza</button></li>
+        <li><button type="button" class="link" data-esempio="regola">un'email in regola</button></li>
+      </ul>
+    </div>
+
+    <div class="aiuto">
+      <details>
+        <summary>Dove trovo le intestazioni?</summary>
+        <p>Sono le righe nascoste in cima a ogni email: mittente, server attraversati, risultati dei controlli. Il modo per vederle cambia da programma a programma. Dal telefono le app di posta di solito non le mostrano, quindi conviene farlo dal computer.</p>
+        <ul>
+          <li><strong>Gmail:</strong> apri l'email, premi i tre puntini in alto a destra e scegli «Mostra originale». Nella pagina che si apre c'è «Copia negli appunti»: poi incolla qui. Con «Scarica originale» ottieni invece il file .eml.</li>
+          <li><strong>Outlook per Windows:</strong> apri l'email con un doppio clic, poi File, Proprietà. In fondo trovi le «Intestazioni Internet»: selezionale tutte e copiale.</li>
+          <li><strong>Outlook sul web e nuovo Outlook:</strong> tre puntini, Visualizza, «Visualizza dettagli messaggio».</li>
+          <li><strong>Apple Mail e Thunderbird:</strong> trascina l'email sulla scrivania, diventa un file .eml. Poi trascina quel file qui.</li>
+        </ul>
+      </details>
+      <details>
+        <summary>Cosa controllo, esattamente?</summary>
+        <ul>
+          <li><strong>SPF, DKIM e DMARC:</strong> i controlli che il tuo servizio di posta fa quando l'email arriva. Dicono se il server di partenza era autorizzato, se la firma digitale è valida e se il mittente che vedi è quello vero.</li>
+          <li><strong>Mittente, firma e server di partenza:</strong> se il dominio che vedi coincide con chi ha firmato e spedito l'email.</li>
+          <li><strong>Risposte:</strong> se premendo «Rispondi» la risposta va a un altro indirizzo, magari una casella gratuita.</li>
+          <li><strong>Nome del mittente:</strong> se il nome mostrato contiene un altro indirizzo o il nome di una banca, delle Poste, di un corriere, che però non scrive dal suo dominio.</li>
+          <li><strong>Domini sosia:</strong> se il dominio del mittente somiglia al tuo, a uno che compare nell'email o a uno dei nomi più imitati, con una lettera cambiata (fornitorerossi e fornitoreross1), un finale diverso o lettere di altri alfabeti.</li>
+          <li><strong>Coordinate bancarie:</strong> se l'email parla di un IBAN nuovo, che è la truffa più costosa per le aziende.</li>
+          <li><strong>Link:</strong> se il testo mostra un indirizzo e il link ne apre un altro, se porta a un numero al posto del nome o passa da un indirizzo accorciato.</li>
+          <li><strong>Allegati:</strong> se sono programmi, pagine web o file con due estensioni, come «fattura.pdf.exe». Leggo solo nome e tipo, non li apro.</li>
+          <li><strong>Percorso:</strong> i server attraversati dall'email, con l'orario.</li>
+        </ul>
+      </details>
+      <details>
+        <summary>Come faccio a sapere che l'email non esce dal computer?</summary>
+        <p>La pagina legge l'email dentro il tuo browser, con il tuo computer. Una regola che il browser fa rispettare (si chiama Content Security Policy) le vieta di aprire qualsiasi collegamento verso internet: anche volendo, non potrebbe spedire i dati da nessuna parte. Per lo stesso motivo non interrogo i DNS e mi fido dei risultati che il tuo servizio di posta ha scritto nell'email.</p>
+        <p>Puoi provarlo: apri la pagina, stacca il Wi-Fi e incolla le intestazioni. Funziona lo stesso. Quando chiudi la scheda non resta niente, perché non viene salvato nulla.</p>
+        <p>Il codice è pubblico: lo trovi <a href="https://github.com/fedegggg/strumenti-gratuiti/tree/main/02-email-vera">su GitHub</a>.</p>
+      </details>
+      <details>
+        <summary>Cosa non posso dirti</summary>
+        <p>Posso dirti da dove arriva un'email, non se chi la scrive è onesto. Se la casella di un tuo fornitore viene rubata, le email del truffatore superano tutti i controlli: per questo, quando si parla di soldi, la prova vera resta una telefonata al numero che conosci.</p>
+        <p>Non sostituisco un antivirus: gli allegati non li apro e non li analizzo. E non verifico di persona la firma DKIM: mi fido del server che ha ricevuto la posta, come fa il tuo programma.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="risultato" class="risultato" aria-labelledby="verdetto-titolo" hidden>
+    <div id="verdetto" class="verdetto">
+      <span class="verdetto-segno" aria-hidden="true"></span>
+      <div class="verdetto-testo">
+        <h2 id="verdetto-titolo" tabindex="-1"></h2>
+        <p id="verdetto-frase" class="verdetto-frase"></p>
+        <p id="verdetto-consiglio" class="verdetto-consiglio"></p>
+      </div>
+    </div>
+
+    <div class="azioni">
+      <button type="button" class="btn btn-ghost" data-azione="ricomincia">Controlla un'altra email</button>
+    </div>
+
+    <dl id="mittente" class="mittente"></dl>
+
+    <section class="blocco" aria-labelledby="prove-titolo">
+      <h2 id="prove-titolo">Le prove</h2>
+      <ul id="prove" class="prove"></ul>
+    </section>
+
+    <section id="blocco-link" class="blocco" aria-labelledby="link-titolo" hidden>
+      <h2 id="link-titolo">I link nel testo</h2>
+      <p class="muted">Li mostro come testo: da qui non si aprono.</p>
+      <ul id="link" class="elenco"></ul>
+    </section>
+
+    <section id="blocco-allegati" class="blocco" aria-labelledby="allegati-titolo" hidden>
+      <h2 id="allegati-titolo">Gli allegati</h2>
+      <p class="muted">Solo nome e tipo: non li ho aperti.</p>
+      <ul id="allegati" class="elenco"></ul>
+    </section>
+
+    <section id="blocco-percorso" class="blocco" aria-labelledby="percorso-titolo" hidden>
+      <h2 id="percorso-titolo">Il percorso</h2>
+      <p id="percorso-nota" class="muted"></p>
+      <ol id="percorso" class="percorso"></ol>
+    </section>
+  </section>
+</main>
+
+<div id="rilascia" class="rilascia" hidden aria-hidden="true"><p>Rilascia per controllare l'email</p></div>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Fatto da Federico Garau<br>P. IVA 04245670924</span>
+    <nav class="foot-link" aria-label="Link">
+      <a href="https://github.com/fedegggg/strumenti-gratuiti/tree/main/02-email-vera">Il codice su GitHub</a>
+      <a href="https://fgarau.dev/">fgarau.dev</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
