@@ -161,11 +161,11 @@ function provaSosia(from, replyTo, candidati) {
   }
   if (trovati.length) {
     const t = trovati[0];
-    const dove = t.fonte === 'destinatario' ? 'il tuo dominio' : t.fonte === 'email' ? 'un dominio che compare nella stessa email' : t.marchio;
+    const dove = t.fonte === 'destinatario' ? ', il tuo dominio' : t.fonte === 'email' ? ', un dominio che compare nella stessa email' : `, di ${t.marchio}`;
     const chi = t.chi === 'mittente' ? 'Il mittente scrive da' : 'Le risposte vanno a';
     return { id: 'sosia', esito: 'pericolo', titolo: `${t.dominio} sembra ${t.vero}, ma non lo è`, domini: trovati.map(x => x.dominio),
       tecnico: trovati.map(x => `${x.dominio} somiglia a ${x.vero} (${x.fonte === 'imitato' ? x.marchio : x.fonte})`),
-      testo: `${chi} ${t.dominio}, che somiglia a ${t.vero}: ${dove}. ${SPIEGA_SOSIA[t.motivo](t.dominio, t.vero)} ${t.fonte === 'imitato' ? `È il modo più comune per fingersi ${t.marchio}.` : "È il trucco della truffa dell'IBAN: un dominio quasi uguale a quello di un fornitore, di un cliente o del tuo."}` };
+      testo: `${chi} ${t.dominio}, che somiglia a ${t.vero}${dove}. ${SPIEGA_SOSIA[t.motivo](t.dominio, t.vero)} ${t.fonte === 'imitato' ? `È il modo più comune per fingersi ${t.marchio}.` : "È il trucco della truffa dell'IBAN: un dominio quasi uguale a quello di un fornitore, di un cliente o del tuo."}` };
   }
   if (haPunycode(from.dominio)) {
     return { id: 'sosia', esito: 'avviso', titolo: 'Il dominio del mittente usa lettere speciali',
@@ -174,7 +174,7 @@ function provaSosia(from, replyTo, candidati) {
   }
   const quanti = IMITATI.length;
   return { id: 'sosia', esito: 'ok', titolo: 'Nessun dominio sosia',
-    testo: `Ho confrontato ${from.dominio}${replyTo.length ? ' e l\'indirizzo di risposta' : ''} con il tuo indirizzo, con gli altri domini dell'email e con ${quanti} nomi tra i più imitati in Italia: banche, Poste, PEC, Agenzia delle Entrate, corrieri. Nessuno somiglia senza essere uguale.` };
+    testo: `Ho confrontato ${from.dominio}${replyTo.length ? ' e l\'indirizzo di risposta' : ''} con il tuo indirizzo, con gli altri domini dell'email e con ${quanti} nomi tra i più imitati in Italia: banche, Poste, PEC, Agenzia delle Entrate, corrieri. Non ho trovato domini quasi uguali.` };
 }
 
 // Soldi e coordinate bancarie -------------------------------------------------------

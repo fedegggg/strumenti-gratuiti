@@ -12,8 +12,8 @@ test('lecita, ricevuta da Gmail: affidabile, con link e allegato a posto', () =>
   const r = leggi('lecita-gmail.eml');
   assert.equal(r.verdetto, 'affidabile');
   assert.deepEqual(esiti(r), { server: 'ok', allineamento: 'ok', sosia: 'ok', link: 'ok', allegati: 'ok' });
-  assert.equal(r.mittente.nome, 'Studio Bianchi – Amministrazione');
-  assert.equal(r.mittente.oggetto, 'Fattura n. 124/2026 – dicembre');
+  assert.equal(r.mittente.nome, 'Studio Bianchi Società tra professionisti');
+  assert.equal(r.mittente.oggetto, 'Fattura n. 124/2026, dicembre è pronta');
   assert.equal(r.mittente.server, 'mx.google.com');
   assert.deepEqual(r.allegati.map(a => a.nome), ['Fattura 124-2026.pdf']);
   assert.deepEqual(r.percorso.passi.map(p => p.verso), ['mail.studiobianchi.example', 'mx.google.com', '2002:a05:6400:1a2b:b0:1c3:abcd:1234']);
