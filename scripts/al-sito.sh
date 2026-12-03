@@ -29,6 +29,12 @@ mkdir -p "$SITO/tests/$NOME"
 for f in "$PROGETTO"/tests/*.test.js; do
   sed "s#'\.\./lib/#'../../strumenti/$NOME/lib/#g" "$f" > "$SITO/tests/$NOME/$(basename "$f")"
 done
+# Dati dei test (email, file d'esempio): stessa posizione rispetto ai test unitari.
+for d in "$PROGETTO"/tests/*/; do
+  [ -d "$d" ] || continue
+  [ "$(basename "$d")" = e2e ] && continue
+  rsync -a --delete --exclude '._*' --exclude '.DS_Store' "$d" "$SITO/tests/$NOME/$(basename "$d")/"
+done
 
 # Prove nel browser: stessa cartella delle altre, server del sito sulla porta 8770.
 for f in "$PROGETTO"/tests/e2e/*.spec.cjs; do
