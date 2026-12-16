@@ -62,7 +62,7 @@ test('esempi: due file, miniature, scaricato uno solo, niente fuori dal browser'
   const { esterne, errori } = sorveglia(page);
   await page.goto('/03-pdf-locale/');
   await page.getByRole('button', { name: "Prova con due PDF d'esempio" }).click();
-  await expect(page.getByRole('heading', { name: 'Le pagine' })).toBeFocused();
+  await expect(page.getByRole('heading', { name: 'Le pagine', exact: true })).toBeFocused();
   await expect(pagine(page)).toHaveCount(6);
   await pronte(page, 6);
   await expect(page.locator('#conto')).toHaveText('6 pagine da 2 file');
