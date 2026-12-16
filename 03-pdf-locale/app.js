@@ -518,7 +518,7 @@ function anteprimaDivisione() {
   }
   const g = r.gruppi;
   const descritti = g.length > 8 ? [...g.slice(0, 6).map(descriviGruppo), '…', descriviGruppo(g.at(-1))] : g.map(descriviGruppo);
-  riga.textContent = g.length === 1 ? `Esce un file solo, con le pagine ${descriviGruppo(g[0])}.` : `Escono ${g.length} file: ${descritti.join(', ').replace(', …,', ' …')}.`;
+  riga.textContent = g.length === 1 ? `Esce un file solo, con ${g[0].length === 1 ? 'la pagina' : 'le pagine'} ${descriviGruppo(g[0])}.` : `Escono ${g.length} file: ${descritti.join(', ').replace(', …,', ' …')}.`;
   bottone.disabled = false;
   bottone.textContent = g.length === 1 ? 'Scarica il PDF' : `Scarica ${g.length} file in uno zip`;
 }

@@ -41,12 +41,12 @@ export function nomiParti(nome, gruppi) {
 export const nomeArchivio = nome => `${base(nome)}-diviso.zip`;
 
 const ERRORI = {
-  vuoto: n => `«${n}» è vuoto: non contiene niente.`,
+  vuoto: n => `«${n}» è un file vuoto.`,
   'non-pdf': n => `«${n}» non è un PDF. Qui si aprono solo file PDF.`,
   rovinato: n => `«${n}» sembra rovinato: non riesco a leggerne le pagine. Prova ad aprirlo e salvarlo di nuovo con il programma che l'ha creato.`,
   password: n => `«${n}» è protetto da una password. Aprilo con la password e salvalo senza protezione, poi riprova: qui non posso toglierla.`,
-  limiti: n => `«${n}» si apre, ma chi l'ha creato ne ha bloccato le modifiche. Per cambiarlo serve togliere la protezione con il programma che l'ha creata.`,
-  cifrato: n => `«${n}» è protetto, con una password o con un blocco delle modifiche. Togli la protezione con il programma che l'ha creata, poi riprova.`,
+  limiti: n => `«${n}» si apre, ma chi l'ha creato ne ha bloccato le modifiche. Per cambiarlo bisogna prima togliere la protezione, con il programma usato per crearlo.`,
+  cifrato: n => `«${n}» è protetto, con una password o con un blocco delle modifiche. Togli la protezione con il programma usato per crearlo, poi riprova.`,
   troppo: n => `«${n}» è troppo grande per il browser di questo dispositivo. Prova dal computer, o dividilo in parti più piccole.`
 };
 
