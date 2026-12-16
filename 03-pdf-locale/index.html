@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; worker-src 'self'; connect-src 'none'; img-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Unire, dividere e riordinare PDF senza caricarli online | Federico Garau</title>
+<meta name="description" content="Unisci più PDF, dividili, riordina e ruota le pagine trascinando le miniature. Tutto succede nel tuo browser: i file non vengono caricati su nessun server. Gratis, senza registrazione.">
+<meta property="og:title" content="PDF in locale: unisci e dividi senza caricare niente">
+<meta property="og:description" content="Unisci, dividi, riordina e ruota le pagine dei PDF nel browser. I file restano sul tuo computer.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:image" content="https://fgarau.dev/strumenti/pdf/anteprima.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#333333">
+<link rel="canonical" href="https://fgarau.dev/strumenti/pdf/">
+<link rel="icon" href="icona.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "PDF in locale",
+  "url": "https://fgarau.dev/strumenti/pdf/",
+  "description": "Unisce, divide, riordina e ruota le pagine dei PDF nel browser, senza caricare i file su un server.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Qualsiasi browser moderno",
+  "inLanguage": "it",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+  "author": { "@type": "Person", "name": "Federico Garau", "url": "https://fgarau.dev/" }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#contenuto">Vai al contenuto</a>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="https://fgarau.dev/">Federico Garau</a>
+    <nav aria-label="Sito"><a href="https://fgarau.dev/#lavori">Altri strumenti</a></nav>
+  </div>
+</header>
+
+<main id="contenuto" class="wrap">
+  <div class="intro">
+    <h1>Unisci e dividi i PDF senza caricarli da nessuna parte</h1>
+    <p class="lead">Metti insieme più file, tieni solo le pagine che servono, cambia l'ordine trascinando le miniature e raddrizza quelle storte. Tutto succede nel tuo browser: i PDF non lasciano il computer.</p>
+  </div>
+
+  <ul id="errori" class="errori" role="alert"></ul>
+  <p id="lettura" class="lettura" aria-live="polite" hidden>Sto aprendo i file…</p>
+
+  <section id="carica" class="carica" aria-label="Apri i PDF">
+    <div class="apertura">
+      <div class="zona">
+        <div class="zona-fogli" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div class="zona-corpo">
+          <p class="zona-titolo"><span class="col-mouse">Trascina qui i PDF</span><span class="col-tocco">Scegli i PDF</span></p>
+          <p class="muted zona-nota">Uno o più file, anche di centinaia di pagine.</p>
+          <label class="btn btn-main scegli" for="scegli">Scegli i file</label>
+          <input type="file" id="scegli" accept="application/pdf,.pdf" multiple>
+          <button type="button" class="link esempio" data-azione="esempio">Prova con due PDF d'esempio</button>
+        </div>
+      </div>
+
+      <aside class="confronto" aria-labelledby="confronto-titolo">
+        <h2 id="confronto-titolo">Dove finiscono i file negli altri siti</h2>
+        <p class="confronto-intro">I siti più usati per unire e dividere i PDF caricano il file sui loro server. Ecco cosa scrivono loro stessi.</p>
+        <ul class="siti">
+          <li>
+            <details>
+              <summary><span class="sito-nome">iLovePDF</span><span class="sito-fatto">Elabora i file sui suoi server e li cancella entro 2 ore.</span></summary>
+              <div class="fonte">
+                <blockquote lang="en">«[…] ILOVEPDF will delete the files of your Content (as defined in the Specific Terms of Service) within TWO (2) HOURS of being processed on ILOVEPDF's servers.»</blockquote>
+                <p class="traduzione">«iLovePDF cancellerà i file dei tuoi Contenuti (come definiti nelle Condizioni specifiche del servizio) entro DUE (2) ORE dall'elaborazione sui server di iLovePDF.»</p>
+                <p class="fonte-dove"><a href="https://www.ilovepdf.com/help/privacy">Privacy Policy di iLovePDF</a>, punto 6. Controllata il 16 dicembre 2026.</p>
+              </div>
+            </details>
+          </li>
+          <li>
+            <details>
+              <summary><span class="sito-nome">Smallpdf</span><span class="sito-fatto">Elabora i file su server nell'Unione europea. Senza account li cancella «entro un periodo di tempo ragionevole», con l'account entro un'ora.</span></summary>
+              <div class="fonte">
+                <blockquote lang="en">«We use Hetzner […] to process files uploaded by the user. This information may be temporarily stored on Hetzner managed servers located in the European Union.»</blockquote>
+                <p class="traduzione">«Usiamo Hetzner […] per elaborare i file caricati dall'utente. Queste informazioni possono essere conservate temporaneamente su server gestiti da Hetzner e situati nell'Unione europea.»</p>
+                <blockquote lang="en">«If you do not have a User Account […] we will generally aim to delete User Files within a reasonable period of time after the last time they were opened. […] If you access our services via a User Account, we delete User Files within one hour unless you save them to your file storage.»</blockquote>
+                <p class="traduzione">«Se non hai un account […] in genere cerchiamo di cancellare i file dell'utente entro un periodo di tempo ragionevole dall'ultima volta che sono stati aperti. […] Se usi i nostri servizi con un account, cancelliamo i file entro un'ora, a meno che tu non li salvi nel tuo spazio.»</p>
+                <p class="fonte-dove"><a href="https://smallpdf.com/privacy">Privacy Notice di Smallpdf</a>, punti 4.1.9 e 6. Controllata il 16 dicembre 2026.</p>
+              </div>
+            </details>
+          </li>
+          <li>
+            <details>
+              <summary><span class="sito-nome">Adobe Acrobat online</span><span class="sito-fatto">Il file passa dai server Adobe e viene eliminato, se non accedi per salvarlo. La pagina non dice dopo quanto tempo.</span></summary>
+              <div class="fonte">
+                <blockquote>«Il file sarà gestito in modo sicuro dai server Adobe e sarà eliminato a meno che non si effettui l’accesso per salvarlo.»</blockquote>
+                <p class="fonte-dove"><a href="https://www.adobe.com/it/acrobat/online/merge-pdf.html">Unisci PDF, pagina di Adobe Acrobat online</a>. Controllata il 16 dicembre 2026.</p>
+              </div>
+            </details>
+          </li>
+          <li>
+            <details>
+              <summary><span class="sito-nome">PDF24</span><span class="sito-fatto">Elabora i file su server nell'Unione europea e di solito li cancella un'ora dopo il caricamento.</span></summary>
+              <div class="fonte">
+                <blockquote lang="en">«All servers processing files are located within the EU. […] All files uploaded by the user and the results created are usually deleted one hour after uploading or creating the results.»</blockquote>
+                <p class="traduzione">«Tutti i server che elaborano i file si trovano nell'Unione europea. […] Tutti i file caricati dall'utente e i risultati creati vengono di solito cancellati un'ora dopo il caricamento o la creazione dei risultati.»</p>
+                <p class="fonte-dove"><a href="https://www.pdf24.org/en/privacy-policy">Privacy Policy di PDF24</a>, parte sugli strumenti PDF online. Controllata il 16 dicembre 2026.</p>
+              </div>
+            </details>
+          </li>
+          <li>
+            <details>
+              <summary><span class="sito-nome">Sejda</span><span class="sito-fatto">Elabora i file sui suoi server e li cancella dopo 2 ore. Ha anche una versione da installare che lavora senza internet.</span></summary>
+              <div class="fonte">
+                <blockquote>«I nostri server processano i file per te.»</blockquote>
+                <blockquote>«I file rimangono privati. Cancellati automaticamente dopo 2 ore.»</blockquote>
+                <p class="fonte-dove"><a href="https://www.sejda.com/it">Pagina iniziale di Sejda</a> e <a href="https://www.sejda.com/it/merge-pdf">Unisci PDF di Sejda</a>. Controllate il 16 dicembre 2026.</p>
+              </div>
+            </details>
+          </li>
+        </ul>
+        <p class="qui"><svg class="qui-segno" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6.5 12.5l3.5 3.5 7.5-8"/></svg><span><strong>Questa pagina non carica niente.</strong> Il PDF lo apre il tuo browser, e la pagina non può collegarsi a internet: puoi staccare il Wi-Fi e funziona lo stesso.</span></p>
+      </aside>
+    </div>
+
+    <div class="aiuto">
+      <details>
+        <summary>Come faccio a sapere che i file non escono dal computer?</summary>
+        <p>La pagina legge i PDF dentro il tuo browser, con il tuo computer o il tuo telefono. Una regola che il browser fa rispettare (si chiama Content Security Policy) le vieta di aprire collegamenti verso internet: anche volendo, non potrebbe spedire i file da nessuna parte.</p>
+        <p>Puoi provarlo: apri la pagina, stacca il Wi-Fi e trascina un PDF. Funziona lo stesso. Non ci sono account né cookie, e quando chiudi la scheda non resta niente.</p>
+        <p>Il codice è pubblico: lo trovi <a href="https://github.com/fedegggg/strumenti-gratuiti/tree/main/03-pdf-locale">su GitHub</a>.</p>
+      </details>
+      <details>
+        <summary>Cosa posso fare, esattamente?</summary>
+        <ul>
+          <li><strong>Unire:</strong> scegli più PDF insieme, o aggiungili dopo. Le pagine si mettono in fila e scarichi un file solo.</li>
+          <li><strong>Riordinare:</strong> trascina le miniature. Dal telefono tieni premuta la pagina un momento, poi spostala. Con la tastiera, vai sulla pagina e usa le frecce.</li>
+          <li><strong>Ruotare e togliere:</strong> ogni pagina ha i suoi pulsanti. Se sbagli, c'è «Annulla».</li>
+          <li><strong>Dividere:</strong> una pagina per file, un file ogni tot pagine, oppure scrivi tu i gruppi, per esempio 1-3, 5, 8-12. Se i file sono più di uno, li scarichi in uno zip.</li>
+        </ul>
+      </details>
+      <details>
+        <summary>Cosa non posso fare</summary>
+        <p>Non tolgo le password: un PDF protetto va aperto e salvato senza protezione con il programma che l'ha creato. Non modifico il testo, non comprimo i file e non leggo le scansioni.</p>
+        <p>Quando unisci o dividi, le pagine restano identiche, ma i segnalibri e i campi compilabili dei moduli possono andare persi. Se ti servono, conserva anche il file originale.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="lavoro" class="lavoro" aria-labelledby="lavoro-titolo" hidden>
+    <div class="lavoro-testa">
+      <h2 id="lavoro-titolo" tabindex="-1">Le pagine</h2>
+      <div class="comandi">
+        <button type="button" class="btn btn-ghost" data-azione="annulla" disabled>
+          <svg class="icona" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 7L4.5 11.5 9 16"/><path d="M5 11.5h9a5 5 0 010 10h-2"/></svg>
+          <span>Annulla</span>
+        </button>
+        <button type="button" class="btn btn-ghost" data-azione="ruota-tutte">
+          <svg class="icona" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M19 12a7 7 0 11-2.1-5"/><path d="M17.5 3.5v4h-4"/></svg>
+          <span>Ruota tutte</span>
+        </button>
+        <label class="btn btn-ghost" for="aggiungi">
+          <svg class="icona" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          <span>Aggiungi PDF</span>
+        </label>
+        <input type="file" id="aggiungi" class="nascosto" accept="application/pdf,.pdf" multiple>
+        <button type="button" class="btn btn-ghost" data-azione="ricomincia">
+          <svg class="icona" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg>
+          <span>Ricomincia</span>
+        </button>
+      </div>
+    </div>
+
+    <ul id="fonti" class="fonti" aria-label="File aperti"></ul>
+    <p class="muted suggerimento"><span class="col-mouse">Trascina le pagine per cambiare l'ordine.</span><span class="col-tocco">Tieni premuta una pagina per spostarla.</span></p>
+
+    <ol id="pagine" class="pagine" aria-label="Pagine, nell'ordine del file finale"></ol>
+    <p id="vuote" class="vuote" hidden>Hai tolto tutte le pagine. Puoi annullare, aggiungere un altro PDF o ricominciare.</p>
+
+    <section id="dividi" class="dividi" aria-labelledby="dividi-titolo" hidden>
+      <h3 id="dividi-titolo" tabindex="-1">Dividi in più file</h3>
+      <fieldset class="modi">
+        <legend class="vh">Come dividere</legend>
+        <label class="modo"><input type="radio" name="modo" value="una" checked><span>Una pagina per file</span></label>
+        <label class="modo"><input type="radio" name="modo" value="ogni"><span>Un file ogni <input type="number" id="ogni" min="1" step="1" value="2" inputmode="numeric" aria-label="Numero di pagine per file"> pagine</span></label>
+        <label class="modo"><input type="radio" name="modo" value="gruppi"><span>Scelgo io le pagine</span></label>
+        <div class="gruppi" id="gruppi-campo" hidden>
+          <label for="gruppi">Pagine per ogni file, separate da virgole</label>
+          <input type="text" id="gruppi" autocomplete="off" spellcheck="false" placeholder="1-3, 5, 8-12">
+        </div>
+      </fieldset>
+      <p id="anteprima-divisione" class="anteprima-divisione" aria-live="polite"></p>
+      <div class="dividi-azioni">
+        <button type="button" class="btn btn-main" data-azione="scarica-parti">Scarica i file</button>
+        <button type="button" class="btn btn-ghost" data-azione="chiudi-dividi">Chiudi</button>
+      </div>
+    </section>
+
+    <div class="barra">
+      <p id="esito" class="esito" role="status" aria-live="polite"></p>
+      <p id="conto" class="conto"></p>
+      <div class="barra-azioni">
+        <button type="button" class="btn btn-ghost" data-azione="apri-dividi" aria-controls="dividi" aria-expanded="false">Dividi</button>
+        <button type="button" class="btn btn-main" data-azione="scarica">Scarica il PDF</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="rilascia" class="rilascia" hidden aria-hidden="true"><p>Rilascia per aprire i PDF</p></div>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Fatto da Federico Garau<br>P. IVA 04245670924</span>
+    <nav class="foot-link" aria-label="Link">
+      <a href="https://github.com/fedegggg/strumenti-gratuiti/tree/main/03-pdf-locale">Il codice su GitHub</a>
+      <a href="https://fgarau.dev/">fgarau.dev</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
