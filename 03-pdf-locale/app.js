@@ -528,7 +528,7 @@ function apriDividi() {
   sez.hidden = false;
   $('[data-azione="apri-dividi"]').setAttribute('aria-expanded', 'true');
   anteprimaDivisione();
-  sez.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  sez.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   $('#dividi-titolo').focus({ preventScroll: true });
 }
 
