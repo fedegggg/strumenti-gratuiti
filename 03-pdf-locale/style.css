@@ -187,7 +187,7 @@ input::placeholder { color: rgba(218, 218, 218, .6); }
   .siti summary .sito-fatto { grid-column: 1; }
   .siti summary::after { grid-column: 2; grid-row: 1; }
   .fonte { padding-left: 0; }
-  .lavoro-testa { display: grid; }
+  .lavoro-testa { display: grid; justify-content: stretch; }
   .comandi { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .comandi .btn { padding-inline: 8px; font-size: 15px; gap: 6px; }
   .fonte-file { width: 100%; }
