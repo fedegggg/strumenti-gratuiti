@@ -92,6 +92,7 @@ p { margin: 0; max-width: 64ch; }
 .foot { margin-top: var(--s12); padding-block: var(--s6); color: var(--mist); font-size: 14px; border-top: 1px solid var(--line); }
 .foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s2); }
 .foot a { color: var(--mist); }
+.foot-link { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s3); align-items: flex-start; }
 
 /* Importi: cifre monospaziate, allineate a destra */
 .num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; text-align: right; }
