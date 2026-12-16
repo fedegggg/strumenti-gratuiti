@@ -34,7 +34,7 @@ Come le ho lette: pagine scaricate e trasformate in testo, frasi copiate così c
   > Il file sarà gestito in modo sicuro dai server Adobe e sarà eliminato a meno che non si effettui l’accesso per salvarlo.
 - **Nelle domande frequenti, «Lo strumento di unione PDF di Adobe è sicuro?»:**
   > I file vengono gestiti in modo sicuro nei nostri server e in seguito eliminati definitivamente,
-- **Nel riquadro:** «Il file passa dai server Adobe e viene eliminato, se non accedi per salvarlo. La pagina non dice dopo quanto tempo.»
+- **Nel riquadro:** «Il file passa dai server Adobe e viene eliminato, a meno che tu non acceda per salvarlo. La pagina non dice dopo quanto tempo.»
 - **Da ricontrollare a mano:** la pagina rifiuta gli scaricamenti automatici (HTTP 403). Anche la pagina di aiuto <https://helpx.adobe.com/it/document-cloud/faq/free-online-pdf.html> rifiuta, e non l'ho usata.
 
 ## PDF24
